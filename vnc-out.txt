@@ -1,1 +1,4 @@
-Sign In…, missing value, Join Apple Music…, Upgrade to Family…, Add Family Members…, Manage Family…, Notifications…, Find Friends Settings…, Apps With Access…, Authorizations, missing value, Redeem…, Wish List, Purchased, Check for Available Downloads…
+menu item Sign In… of menu Account of menu bar item Account of menu bar 1 of application process Music
+1
+2
+Music, Window
