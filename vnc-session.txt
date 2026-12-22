@@ -1,1 +1,8 @@
-stage=screen_sharing up=yes user=runner
+stage=ready
+url=https://mouse-indexed-pencil-mail.trycloudflare.com
+novnc=https://mouse-indexed-pencil-mail.trycloudflare.com/vnc.html
+user=runner
+password=YSTAznMFHAnUPdL4GDctBVmNUeyM%Z4r
+novnc_http=200
+websockify=yes
+ssh=
