@@ -1,3 +1,3 @@
--rwxr-xr-x  1 runner  wheel  27368 Dec 22 04:57 /tmp/ui
-upload 200 73676
-Tue Dec 22 04:57:24 UTC 2026
+menu item Sign In… of menu Account of menu bar item Account of menu bar 1 of application process Music
+upload 200 84544
+, Music, Window
