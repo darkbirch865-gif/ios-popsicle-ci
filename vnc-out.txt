@@ -1,70 +1,33 @@
-2026-12-22 04:44:26.094 Df ScreensharingAgent[19717:105a9] [com.apple.xpc:connection] [0x7f8d36a04ba0] invalidated after the last release of the connection object
-2026-12-22 04:44:26.096 Df ScreensharingAgent[19717:105a9] [com.apple.SkyLight:default] server port 0x00002c0f, session port 0x00002c0f
-2026-12-22 04:44:26.130 Df ScreensharingAgent[19717:105a9] [com.apple.SkyLight:default] server port 0x00005207, session port 0x00002c0f
-2026-12-22 04:44:26.133 Df ScreensharingAgent[19717:105a9] going to call SSDaemon_Checkin_rpc serverport 16395 clientport 13327 sessionID 257 onConsoleFlag 1 mypid 19717  euid 501 userName <private> loginWindowFlag 0
-2026-12-22 04:44:26.133 A  ScreensharingAgent[19717:105a9] (TCC) tcc_send_request_authorization() IPC
-2026-12-22 04:44:26.133 Df ScreensharingAgent[19717:105a9] [com.apple.xpc:connection] [0x7f8d36a06150] activating connection: mach=true listener=false peer=false name=com.apple.tccd.system
-2026-12-22 04:44:26.151 Df ScreensharingAgent[19717:105a9] [com.apple.xpc:connection] [0x7f8d36a06150] invalidated after the last release of the connection object
-2026-12-22 04:44:26.151 A  ScreensharingAgent[19717:105a9] (TCC) tcc_send_request_authorization() IPC
-2026-12-22 04:44:26.151 Df ScreensharingAgent[19717:105a9] [com.apple.xpc:connection] [0x7f8d3690d260] activating connection: mach=true listener=false peer=false name=com.apple.tccd.system
-2026-12-22 04:44:26.176 Df screensharingd[19711:105a0] accept new screen sharing connection tcp IPv4
-2026-12-22 04:44:26.176 Df screensharingd[19711:105a0] set viewer index 0
-2026-12-22 04:44:26.176 Df screensharingd[19711:105a0] new TCP viewer index 0 ptr = 0x7f9b3f80c400
-2026-12-22 04:44:26.178 Df screensharingd[19711:105a0] reset gMaxViewerConnection to 0
-2026-12-22 04:44:26.184 Df ScreensharingAgent[19717:105a9] [com.apple.xpc:connection] [0x7f8d3690d260] invalidated after the last release of the connection object
-2026-12-22 04:44:26.184 Df screensharingd[19711:105a1] SSDaemon_Checkin  port = 8963 agentPort 13571 effectiveUID 501 sessionID 257 agent pid 19717 onconsole 1 vfb 0 loginwindow 0 postEventFlag 1 screenCaptureFlag 1
-2026-12-22 04:44:26.184 Df screensharingd[19711:105a1] sessionName <private>
-2026-12-22 04:44:26.443 Df screensharingd[19711:105c5] RFB viewer version: 3.8
-2026-12-22 04:44:26.443 Df screensharingd[19711:105c5] SendAuthenticationInfoMessage
-2026-12-22 04:44:26.693 Df screensharingd[19711:105c5] HandleViewerAuthenticationMessages 2
-2026-12-22 04:44:26.693 Df screensharingd[19711:105c5] HandleAuthTypeMessage 30
-2026-12-22 04:44:26.693 Df screensharingd[19711:105c5] viewerDesiredAuthMethod 30
-2026-12-22 04:44:29.629 Df screensharingd[19711:105c5] HandleViewerAuthenticationMessages 4
-2026-12-22 04:44:29.814 Df screensharingd[19711:105c5] authResult = 0
-2026-12-22 04:44:29.814 Df screensharingd[19711:105c5] good authentication
-2026-12-22 04:44:30.059 Df screensharingd[19711:105a0] HandleViewerInitialization
-2026-12-22 04:44:30.060 Df screensharingd[19711:105a0] pref set for session select
-2026-12-22 04:44:30.060 Df screensharingd[19711:105a0] do NOT send session select info to viewer
-2026-12-22 04:44:30.060 Df screensharingd[19711:105a0] viewerInitializationFlags 0x1
-2026-12-22 04:44:30.063 A  screensharingd[19711:105a0] (TCC) TCCAccessRequest() IPC
-2026-12-22 04:44:30.063 Df screensharingd[19711:105a0] [com.apple.xpc:connection] [0x7f9b3f70f2f0] activating connection: mach=true listener=false peer=false name=com.apple.tccd.system
-2026-12-22 04:44:30.070 Df screensharingd[19711:105a0] [com.apple.xpc:connection] [0x7f9b3f70f2f0] invalidated after the last release of the connection object
-2026-12-22 04:44:30.071 Df screensharingd[19711:105a0] [com.apple.SkyLight:default] server port 0x0000530f, session port 0x00003613
+== tcc rows ==
+kTCCServicePostEvent|/Library/Application Support/Veertu/Anka/addons/ankarund|2|0
+kTCCServicePostEvent|/opt/hca/start_hca.sh|2|0
+kTCCServicePostEvent|/usr/local/opt/runner/runprovisioner.sh|2|0
+kTCCServiceScreenCapture|/bin/bash|2|0
+kTCCServiceScreenCapture|/opt/hca/hosted-compute-agent|2|0
+kTCCServiceScreenCapture|/usr/local/opt/runner/provisioner/provisioner|2|0
+kTCCServicePostEvent|com.apple.screensharing.agent|2|0
+kTCCServiceScreenCapture|com.apple.screensharing.agent|2|0
+== screencapture ==
+-rw-r--r--@ 1 runner  wheel  155669 Dec 22 04:45 /tmp/sc.png
+== 10002 ctx ==
+2026-12-22 04:44:19.084 Df ScreensharingAgent[18785:fd03] lock screen not active
+2026-12-22 04:44:19.084 Df screensharingd[18784:fcf0] sent server initialization viewer state 4
+2026-12-22 04:44:19.084 Df screensharingd[18784:fcf0] sent server initialization2
+2026-12-22 04:44:19.084 Df ScreensharingAgent[18785:fd03] gSystemMode 2
+2026-12-22 04:44:19.085 Df screensharingd[18784:fcf0] set system mode success - port = 14083
+2026-12-22 04:44:19.085 Df screensharingd[18784:fcf0] not setting menu extra state here
+2026-12-22 04:44:19.115 Df ScreensharingAgent[18785:fcf7] error 10002
+2026-12-22 04:44:19.115 Df ScreensharingAgent[18785:fcf7] pixel format not available
+2026-12-22 04:44:19.115 Df ScreensharingAgent[18785:fcf7] openClFlag 0
+2026-12-22 04:44:19.115 Df screensharingd[18784:fcf1] client 3703 set 0
+--
+2026-12-22 04:44:30.087 Df screensharingd[19711:105a0] null translation
 2026-12-22 04:44:30.087 Df screensharingd[19711:105a0] viewer->translatedPixelSize 4  viewer->trans_func 0x0
 2026-12-22 04:44:30.087 Df screensharingd[19711:105a0] add viewer name to menu at viewer initialization
 2026-12-22 04:44:30.087 Df screensharingd[19711:105a0] AddViewerNameToMenu
 2026-12-22 04:44:30.087 Df ScreensharingAgent[19717:105bd] viewer array size now 1
 2026-12-22 04:44:30.087 Df ScreensharingAgent[19717:105bd] SASendViewerArrayToMenuExtra 1 entries
 2026-12-22 04:44:30.087 Df ScreensharingAgent[19717:105a9] error 10002
-2026-12-22 04:44:30.088 E  screensharingd[19711:105a1] invalid agent port 13571
-2026-12-22 04:44:30.089 Df ScreensharingAgent[19717:105bd] call SendViewersToMenuExtra
-2026-12-22 04:44:30.089 Df ScreensharingAgent[19717:105bd] SASendViewerArrayToMenuExtra 1 entries
-2026-12-22 04:44:30.090 Df ScreensharingAgent[19717:105bd] call SendViewersToMenuExtra
-2026-12-22 04:44:30.090 Df ScreensharingAgent[19717:105bd] SASendViewerArrayToMenuExtra 1 entries
-2026-12-22 04:44:30.091 Df screensharingd[19711:105a0] sent server initialization viewer state 4
-2026-12-22 04:44:30.131 Df ScreensharingAgent[19717:105bd] (ReplayKit)  [INFO] -[RPScreenRecorder updateStateWithActive:error:]:1328 update state with isActive 0 error 0
-2026-12-22 04:44:30.139 A  ScreensharingAgent[19717:105bd] (TCC) TCCAccessRequest() IPC
-2026-12-22 04:44:30.139 Df ScreensharingAgent[19717:105bd] [com.apple.xpc:connection] [0x7f8d36a79620] activating connection: mach=true listener=false peer=false name=com.apple.tccd
-2026-12-22 04:44:30.148 Df ScreensharingAgent[19717:105a9] (libMobileGestalt.dylib) Failed to copy the SysCfgDict MG key with error: 0
-2026-12-22 04:44:30.149 Df ScreensharingAgent[19717:105bd] [com.apple.xpc:connection] [0x7f8d36a79620] invalidated after the last release of the connection object
-2026-12-22 04:44:30.220 Df ScreensharingAgent[19717:105bd] (ScreenCaptureKit)  [INFO] -[SCStream addStreamOutput:type:sampleHandlerQueue:error:]:602 0x7f8d36a736e0 streamID=<private> output=0x7f8d36a6c080 type=0 sampleHandlerQueue=0x7f8d36a6be00
-2026-12-22 04:44:30.220 Df ScreensharingAgent[19717:105bd] (ScreenCaptureKit)  [INFO] -[SCStream addStreamOutput:type:sampleHandlerQueue:error:]:606
-2026-12-22 04:44:30.276 Df screensharingd[19711:105c8] already added viewer to 13571
-2026-12-22 04:44:30.276 Df ScreensharingAgent[19717:105bd] allocate viewer 0
-2026-12-22 04:44:30.276 Df ScreensharingAgent[19717:105bd] allocate viewer 0x7f8d35f39fe0
-2026-12-22 04:44:30.276 Df ScreensharingAgent[19717:105bd] viewer->multiVariantInfo.tilesPerRow 240
-2026-12-22 04:44:30.277 Df ScreensharingAgent[19717:105bd] viewer->multiVariantInfo.tilesPerRow 240
-2026-12-22 04:44:30.335 Df screensharingd[19711:105a0] viewer->translatedPixelSize 4  viewer->trans_func 0x10a7f97f6
-2026-12-22 04:44:30.340 Df screensharingd[19711:105a0] viewer text size 32
-2026-12-22 04:44:30.648 Df ScreensharingAgent[19717:105ce] [com.apple.xpc:connection] [0x7f8d36a67f70] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
-2026-12-22 04:44:30.648 Df ARDAgent[4878:10486] [com.apple.xpc:connection] [0x7fe7bb2059f0] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
-2026-12-22 04:44:30.889 Df screensharingd[19711:1059b] DisconnectViewersSilently - remove connection 0
-2026-12-22 04:44:30.889 Df screensharingd[19711:1059b] closing connection - log authentication info
-2026-12-22 04:44:30.889 E  screensharingd[19711:105a0] fatal error in select 9  Bad file descriptor exiting
-2026-12-22 04:44:30.889 Df screensharingd[19711:10599] [com.apple.xpc:connection] [0x7f9b4000ab10] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
-2026-12-22 04:44:30.889 Df screensharingd[19711:1059b]  session not accelerated 0
-2026-12-22 04:44:30.889 Df screensharingd[19711:1059b] viewer->fileCopyInfo 0x0
-2026-12-22 04:44:30.889 Df screensharingd[19711:1059b] viewer->mode 0
-2026-12-22 04:44:30.889 Df ScreensharingAgent[19717:105bd] [com.apple.useractivity:pasteboard-client] Invalidating connection, count is 0
-2026-12-22 04:44:30.890 Df ScreensharingAgent[19717:105bd] [com.apple.xpc:connection] [0x7f8d3681eaa0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
-2026-12-22 04:44:30.895 Df ScreensharingAgent[19717:105ce] [com.apple.xpc:connection] [0x7f8d35f15120] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 04:44:30.087 Df ScreensharingAgent[19717:105a9] pixel format not available
+2026-12-22 04:44:30.088 Df ScreensharingAgent[19717:105bd] not at login window
+2026-12-22 04:44:30.088 Df ScreensharingAgent[19717:105a9] openClFlag 0
