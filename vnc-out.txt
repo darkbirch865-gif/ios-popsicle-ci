@@ -1,16 +1,61 @@
-== /usr/libexec/akd
-== /System/Library/PrivateFrameworks/AppleIDAuthSupport.framework/Versions/A/AppleIDAuthSupport
-== /System/Library/PrivateFrameworks/AuthKit.framework/Versions/A/AuthKit
-== /System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/AppleVirtualPlatform
-== frameworks
-AppleVirtualPlatform.framework
-DeviceIdentity.framework
-MobileIdentityServiceUI.framework
-ParavirtualizedANE.framework
-ProfileValidatedAppIdentity.framework
-SiriIdentityInternal.framework
-SiriVirtualDeviceResolution.framework
-VideoToolboxParavirtualizationSupport.framework
-VirtualGarage.framework
-== boot-args
-boot-args	
+== akd plist
+{
+  "EnablePressuredExit" => 1
+  "Label" => "com.apple.akd"
+  "MachServices" => {
+    "com.apple.ak.anisette.xpc" => 1
+    "com.apple.ak.auth.xpc" => 1
+  }
+  "POSIXSpawnType" => "Adaptive"
+  "ProgramArguments" => [
+    0 => "/System/Library/PrivateFrameworks/AuthKit.framework/Versions/A/Support/akd"
+  ]
+}
+== AVP layout
+_CodeSignature
+PlugIns
+Resources
+XPCServices
+
+/System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/_CodeSignature:
+CodeResources
+
+/System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/PlugIns:
+com.apple.AppleVirtualPlatform.Identity.Virtio.vzplugin
+
+/System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/PlugIns/com.apple.AppleVirtualPlatform.Identity.Virtio.vzplugin:
+Contents
+
+/System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/PlugIns/com.apple.AppleVirtualPlatform.Identity.Virtio.vzplugin/Contents:
+_CodeSignature
+Info.plist
+MacOS
+version.plist
+
+/System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/PlugIns/com.apple.AppleVirtualPlatform.Identity.Virtio.vzplugin/Contents/_CodeSignature:
+CodeResources
+
+/System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/PlugIns/com.apple.AppleVirtualPlatform.Identity.Virtio.vzplugin/Contents/MacOS:
+com.apple.Virtualization.AppleVirtualPlatformIdentity
+
+/System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/Resources:
+Info.plist
+version.plist
+
+/System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/XPCServices:
+AppleVirtualPlatformIdentityService.xpc
+AppleVirtualPlatformSystemService.xpc
+
+/System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/XPCServices/AppleVirtualPlatformIdentityService.xpc:
+Contents
+
+/System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/XPCServices/AppleVirtualPlatformIdentityService.xpc/Contents:
+_CodeSignature
+Info.plist
+== procs
+  518 /System/Library/PrivateFrameworks/AuthKit.framework/Versions/A/Support/akd
+  535 /System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/XPCServices/AppleVirtualPlatformIdentityService.xpc/Contents/MacOS/com.apple.Virtualization.AppleVirtualPlatformIdentity
+  637 /System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/XPCServices/AppleVirtualPlatformIdentityService.xpc/Contents/MacOS/com.apple.Virtualization.AppleVirtualPlatformIdentity
+  712 /System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/XPCServices/AppleVirtualPlatformIdentityService.xpc/Contents/MacOS/com.apple.Virtualization.AppleVirtualPlatformIdentity
+== env test
+hello
