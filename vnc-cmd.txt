@@ -1,2 +1,1 @@
-sleep 4
-screencapture -x /tmp/sc.png; sips -s format jpeg -Z 1400 /tmp/sc.png --out /tmp/sc.jpg >/dev/null 2>&1; python3 /tmp/ghputb.py /tmp/sc.jpg shot.jpg
+log show --last 3m --style compact --predicate 'process == "akd"' 2>/dev/null | grep -iE "anisette|attestation|error|401" | tail -20 | cut -c1-230
