@@ -1,0 +1,1 @@
+echo channel-ready; sw_vers -productVersion; id -un
