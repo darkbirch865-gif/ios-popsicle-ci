@@ -1,4 +1,34 @@
-echo "== akd plist"; sudo plutil -p /System/Library/LaunchDaemons/com.apple.akd.plist 2>/dev/null | head -25
-echo "== AVP layout"; ls -R /System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/ 2>/dev/null | head -40
-echo "== procs"; ps ax -o pid,command | grep -i -E "akd|irtual" | grep -v grep | head -12
-echo "== env test"; sudo launchctl setenv TESTENV hello 2>&1; sudo launchctl getenv TESTENV 2>&1 | head -1
+cat > /tmp/fakevmm.c <<'CEOF'
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <sys/sysctl.h>
+#include <dlfcn.h>
+#include <unistd.h>
+#include <fcntl.h>
+
+extern int sysctlbyname(const char *name, void *oldp, size_t *oldlenp, void *newp, size_t newlen);
+static int my_sysctlbyname(const char *name, void *oldp, size_t *oldlenp, void *newp, size_t newlen) {
+    if (name && strcmp(name, "kern.hv_vmm_present") == 0) {
+        if (oldp && oldlenp && *oldlenp >= sizeof(int)) { int v=0; memcpy(oldp,&v,sizeof(int)); *oldlenp=sizeof(int); }
+        return 0;
+    }
+    static int (*real)(const char*, void*, size_t*, void*, size_t);
+    if (!real) real = dlsym(RTLD_NEXT, "sysctlbyname");
+    return real(name, oldp, oldlenp, newp, newlen);
+}
+__attribute__((used)) static struct { const void *replacement; const void *replacee; } _interpose_sysctlbyname __attribute__((section("__DATA,__interpose"))) = { (const void*)(unsigned long)&my_sysctlbyname, (const void*)(unsigned long)&sysctlbyname };
+__attribute__((constructor)) static void initfn(void) {
+    int fd = open("/tmp/fakevmm_loaded.log", O_WRONLY|O_CREAT|O_APPEND, 0644);
+    if (fd >= 0) { char buf[160]; int n = snprintf(buf, sizeof(buf), "pid=%d %s\n", getpid(), getprogname()); write(fd, buf, n); close(fd); }
+}
+CEOF
+clang -dynamiclib -o /tmp/libfakevmm.dylib /tmp/fakevmm.c 2>&1 | tail -3
+codesign -f -s - /tmp/libfakevmm.dylib 2>&1 | tail -1
+ls -l /tmp/libfakevmm.dylib
+sudo launchctl setenv DYLD_INSERT_LIBRARIES /tmp/libfakevmm.dylib
+sudo killall akd 2>/dev/null
+sudo pkill -f AppleVirtualPlatformIdentity 2>/dev/null
+sleep 2
+echo "after kill:"; ps ax -o pid,command | grep -E "akd|AppleVirtualPlatformIdentity" | grep -v grep | head -5
+echo "marker:"; cat /tmp/fakevmm_loaded.log 2>/dev/null | tail -5
