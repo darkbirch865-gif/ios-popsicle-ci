@@ -1,5 +1,13 @@
-/tmp/ui type "121173"
+osascript -e 'tell application "System Settings" to activate' 2>&1
+sleep 2
+/tmp/ui click 764 472
+sleep 2
+/tmp/ui click 618 472
+sleep 1
+/tmp/ui type "Fyq0118."
 sleep 1
 /tmp/ui key 36
-sleep 4
+sleep 7
 screencapture -x /tmp/sc.png; sips -s format jpeg -Z 1400 /tmp/sc.png --out /tmp/sc.jpg >/dev/null 2>&1; python3 /tmp/ghputb.py /tmp/sc.jpg shot.jpg
+echo "== log =="
+log show --last 1m --style compact --predicate 'process == "akd"' 2>/dev/null | grep -iE "SRP|M2|error|fail|two|2fa" | tail -8 | cut -c1-250
