@@ -1,7 +1,2 @@
-for i in $(seq 1 15); do /tmp/ui key 51; done
-sleep 1
-/tmp/ui type "Fyq0118"
-sleep 1
-/tmp/ui key 36
-sleep 8
+sleep 5
 screencapture -x /tmp/sc.png; sips -s format jpeg -Z 1400 /tmp/sc.png --out /tmp/sc.jpg >/dev/null 2>&1; python3 /tmp/ghputb.py /tmp/sc.jpg shot.jpg
