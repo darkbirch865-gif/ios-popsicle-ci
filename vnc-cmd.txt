@@ -1,4 +1,7 @@
-open "x-apple.systempreferences:com.apple.systempreferences.AppleIDSettings" 2>&1
+/tmp/ui click 618 435
+sleep 1
+/tmp/ui type "darkbirch865@gmail.com"
+sleep 1
+/tmp/ui key 36
 sleep 4
 screencapture -x /tmp/sc.png; sips -s format jpeg -Z 1400 /tmp/sc.png --out /tmp/sc.jpg >/dev/null 2>&1; python3 /tmp/ghputb.py /tmp/sc.jpg shot.jpg
-osascript -e 'tell application "System Events" to get name of every process whose visible is true' 2>&1 | head -2
