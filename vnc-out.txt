@@ -1,45 +1,45 @@
-2026-12-22 05:01:59.162 E  akd[533:1fb33] [com.apple.authkit:core] An error occurred performing request. Server message: <private>
-2026-12-22 05:01:59.162 E  akd[533:1fb33] [com.apple.authkit:core] <private>: Server request failed with code (-22410) and message (<private>)
-2026-12-22 05:01:59.162 E  akd[533:1fb33] [com.apple.authkit:core] -[AKAuthModeController fetchAuthModeWithContext:client:completion:]_block_invoke: Failed to fetch info with error: Error Domain=AKAuthenticationError Code=-7010 UserInfo={ec=-22410, NSLocalized
-2026-12-22 05:01:59.162 E  akd[533:1fb33] [com.apple.authkit:core] Fetch user info returned an unexpected error: Error Domain=AKAuthenticationError Code=-7010 UserInfo={ec=-22410, NSLocalizedDescription=<private>, NSUnderlyingError=0x7fea96a2f840 {Error Domain
-2026-12-22 05:01:59.165 Df akd[533:1fb35] [com.apple.xpc:connection] [0x7fea9693e640] invalidated after the last release of the connection object
-2026-12-22 05:01:59.165 E  akd[533:1fb35] [com.apple.authkit:traffic] ADIGetIDMSRouting failed! Error: -45061
-2026-12-22 05:01:59.165 E  akd[533:1fb35] [com.apple.authkit:traffic] Failed to fetch anisette data, attempting a one shot immediate retry... Error: Error Domain=AKAnisetteError Code=-8025 UserInfo={NSUnderlyingError=0x7fea9693fe70 {Error Domain=AKUnderlyingAD
-2026-12-22 05:01:59.166 Df akd[533:1fb35] [com.apple.xpc:connection] [0x7fea9693e640] invalidated after the last release of the connection object
-2026-12-22 05:01:59.166 E  akd[533:1fb35] [com.apple.authkit:traffic] ADIGetIDMSRouting failed! Error: -45061
-2026-12-22 05:01:59.167 E  akd[533:1fb33] [com.apple.aaafoundation:log] Error fetching keychain item - Error Domain=NSOSStatusErrorDomain Code=-25300 "no matching items found" UserInfo={numberOfErrorsDeep=0, NSDescription=no matching items found}
-2026-12-22 05:01:59.167 Df akd[533:1fb36] [com.apple.CFNetwork:Summary] Task <F4C40AB5-ED38-44E6-B66B-32D73F865967>.<13> summary for task success {transaction_duration_ms=0, response_status=200, cache_hit=true}
-2026-12-22 05:01:59.167 Df akd[533:1fb36] [com.apple.authkit:core] Task LocalDataTask <F4C40AB5-ED38-44E6-B66B-32D73F865967>.<13> completed! Error: (null)
-2026-12-22 05:01:59.169 Df akd[533:1fb35] [com.apple.xpc:connection] [0x7fea95f559b0] invalidated after the last release of the connection object
-2026-12-22 05:01:59.172 E  akd[533:1fb36] [com.apple.authkit:core] Remote signing service returned an error: Error Domain=com.apple.devicecheck.error.baa Code=-10000
-2026-12-22 05:01:59.172 E  akd[533:1fb36] [com.apple.authkit:core] Attestation error Error Domain=com.apple.devicecheck.error.baa Code=-10000
-2026-12-22 05:01:59.172 E  akd[533:1fb36] [com.apple.authkit:core] Failed to fetch attestation headers, error: Error Domain=AKAuthenticationError Code=-7066 UserInfo={NSUnderlyingError=0x7fea95f56f70 {Error Domain=com.apple.devicecheck.error.baa Code=-10000}}
-2026-12-22 05:01:59.172 E  akd[533:1fb36] [com.apple.authkit:core] Failed to fetch host attestation headers, error: Error Domain=AKAuthenticationError Code=-7066
-2026-12-22 05:01:59.172 Df akd[533:1fb36] [com.apple.xpc:connection] [0x7fea96b2d030] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
-2026-12-22 05:01:59.173 Df akd[533:1fb36] [com.apple.xpc:connection] [0x7fea95f55d30] invalidated because the client process (pid 533) either cancelled the connection or exited
-2026-12-22 05:01:59.285 Df akd[533:1f730] [com.apple.CFNetwork:Default] Task <D18FCCA5-1A57-4C1D-8278-1576F916BD9E>.<23> received response, status 200 content K
-2026-12-22 05:01:59.285 Df akd[533:1fb36] [com.apple.CFNetwork:Summary] Task <D18FCCA5-1A57-4C1D-8278-1576F916BD9E>.<23> summary for task success {transaction_duration_ms=112, response_status=200, connection=8, reused=1, reused_after_ms=0, request_start_ms=0, 
-2026-12-22 05:01:59.285 Df akd[533:1f730] [com.apple.authkit:core] Task LocalDataTask <D18FCCA5-1A57-4C1D-8278-1576F916BD9E>.<23> completed! Error: (null)
-2026-12-22 05:01:59.285 Df akd[533:1f730] [com.apple.authkit:core] Start provisioning response code: 200
-2026-12-22 05:01:59.286 Df akd[533:1f730] [com.apple.xpc:connection] [0x7fea95f559b0] invalidated after the last release of the connection object
-2026-12-22 05:01:59.289 E  akd[533:1fb35] [com.apple.authkit:core] Remote signing service returned an error: Error Domain=com.apple.devicecheck.error.baa Code=-10000
-2026-12-22 05:01:59.289 E  akd[533:1fb35] [com.apple.authkit:core] Attestation error Error Domain=com.apple.devicecheck.error.baa Code=-10000
-2026-12-22 05:01:59.289 E  akd[533:1fb35] [com.apple.authkit:core] Failed to fetch attestation headers, error: Error Domain=AKAuthenticationError Code=-7066 UserInfo={NSUnderlyingError=0x7fea95f56190 {Error Domain=com.apple.devicecheck.error.baa Code=-10000}}
-2026-12-22 05:01:59.289 E  akd[533:1fb35] [com.apple.authkit:core] Failed to fetch host attestation headers, error: Error Domain=AKAuthenticationError Code=-7066
-2026-12-22 05:01:59.289 Df akd[533:1fb35] [com.apple.xpc:connection] [0x7fea95f547c0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
-2026-12-22 05:01:59.290 Df akd[533:1fb36] [com.apple.xpc:connection] [0x7fea96b112d0] invalidated because the client process (pid 533) either cancelled the connection or exited
-2026-12-22 05:01:59.537 Df akd[533:1fb35] [com.apple.CFNetwork:Default] Task <5B930BEB-20F5-4397-BA89-58D2CAFB7B11>.<24> received response, status 401 content K
-2026-12-22 05:01:59.537 Df akd[533:1fb35] [com.apple.CFNetwork:Summary] Task <5B930BEB-20F5-4397-BA89-58D2CAFB7B11>.<24> summary for task success {transaction_duration_ms=247, response_status=401, connection=8, reused=1, reused_after_ms=0, request_start_ms=0, 
-2026-12-22 05:01:59.537 Df akd[533:1fb33] [com.apple.authkit:core] Task LocalDataTask <5B930BEB-20F5-4397-BA89-58D2CAFB7B11>.<24> completed! Error: (null)
-2026-12-22 05:01:59.538 Df akd[533:1f730] [com.apple.xpc:connection] [0x7fea96b1e230] invalidated after the last release of the connection object
-2026-12-22 05:01:59.538 E  akd[533:1f730] [com.apple.authkit:traffic] Provisioning failed. No Anisette for you today! Error: Error Domain=AKAnisetteError Code=-8008
-2026-12-22 05:01:59.538 E  akd[533:1f730] [com.apple.authkit:core] Error getting anisette data - Error Domain=AKAnisetteError Code=-8008
-2026-12-22 05:01:59.538 E  akd[533:1f730] [com.apple.authkit:core] Unable to get Attestation data for <private>! Error: Error Domain=AKAnisetteError Code=-8008
-2026-12-22 05:01:59.538 E  akd[533:1f730] [com.apple.authkit:core] <private>: Failed to generate authentication parameters with error (Error Domain=AKAnisetteError Code=-8001 UserInfo={NSUnderlyingError=0x7fea96b39e10 {Error Domain=AKAnisetteError Code=-8008}}
-2026-12-22 05:01:59.538 E  akd[533:1f730] [com.apple.authkit:core] SRP authentication with server failed! Error: Error Domain=AKAnisetteError Code=-8001 UserInfo={NSUnderlyingError=0x7fea96b39e10 {Error Domain=AKAnisetteError Code=-8008}}
-2026-12-22 05:01:59.540 Df akd[533:1f730] [com.apple.authkit:core] Attempting to show login error: Error Domain=AKAuthenticationError Code=-7018 UserInfo={NSUnderlyingError=0x7fea96b1e8b0 {Error Domain=AKAnisetteError Code=-8001 UserInfo={NSUnderlyingError=0x7
-2026-12-22 05:01:59.544 Df Music[23694:1eca6] [com.apple.xpc:connection] [0x6000004411d0] invalidated after the last release of the connection object
-2026-12-22 05:01:59.568 Df Music[23694:128fb] [com.apple.xpc:connection] [0x7ff63f735180] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
-2026-12-22 05:01:59.568 Df Music[23694:128fb] [com.apple.xpc:connection] [0x7ff64127f430] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
-2026-12-22 05:02:39.162 Df akd[533:202ac] [com.apple.xpc:connection] [0x7fea96943ca0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
-2026-12-22 05:02:39.162 Df akd[533:20525] [com.apple.xpc:connection] [0x7fea96a1c280] invalidated because the client process (pid 533) either cancelled the connection or exited
+2026-12-22 05:14:33.787 Df accountsd[394:d9d] [com.apple.xpc:connection] [0x97a376080] invalidated because the client process (pid 408) either cancelled the connection or exited
+2026-12-22 05:14:34.024 Df accountsd[394:d9e] [com.apple.xpc:connection] [0x97a13ef80] invalidated because the client process (pid 457) either cancelled the connection or exited
+2026-12-22 05:14:34.322 Df accountsd[394:d9e] [com.apple.xpc:connection] [0x97a3748c0] invalidated because the client process (pid 542) either cancelled the connection or exited
+2026-12-22 05:14:35.253 Df accountsd[394:d9e] [com.apple.xpc:connection] [0x97a375b80] invalidated because the client process (pid 734) either cancelled the connection or exited
+2026-12-22 05:14:36.652 Df accountsd[394:d9e] [com.apple.xpc:connection] [0x97a13c500] invalidated because the client process (pid 391) either cancelled the connection or exited
+2026-12-22 05:14:37.927 Df appstoreagent[784:13fc] [com.apple.xpc:connection] [0xb82208140] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 05:14:37.927 Df appstoreagent[784:13fc] [com.apple.accounts:core] "The connection to ACDAccountStore was invalidated."
+2026-12-22 05:14:37.927 Df accountsd[394:d9d] [com.apple.xpc:connection] [0x97a376940] invalidated because the client process (pid 784) either cancelled the connection or exited
+2026-12-22 05:14:38.032 Df accountsd[394:93a] [com.apple.xpc:connection] [0x97a375180] invalidated because the client process (pid 470) either cancelled the connection or exited
+2026-12-22 05:14:38.135 Df appstoreagent[784:153c] [com.apple.xpc:connection] [0xb82382a00] failed to do a bootstrap look-up: xpc_error=[3: No such process]
+2026-12-22 05:14:38.135 Df appstoreagent[784:153c] [com.apple.xpc:connection] [0xb82382a00] invalidated after a failed init
+2026-12-22 05:14:38.135 E  appstoreagent[784:13fc] [com.apple.apsd:xpc] Connection Invalid for service com.apple.apsd
+2026-12-22 05:14:38.135 Df appstoreagent[784:13fc] [com.apple.apsd:connection] invalidationHandler called for <private>
+2026-12-22 05:14:38.198 Df accountsd[394:d9e] [com.apple.xpc:connection] [0x97a375400] invalidated because the client process (pid 362) either cancelled the connection or exited
+2026-12-22 05:14:38.216 Df accountsd[394:d9d] [com.apple.xpc:connection] [0x97a375540] invalidated because the client process (pid 463) either cancelled the connection or exited
+2026-12-22 05:14:38.276 Df appstoreagent[784:153c] [com.apple.apsd:connection] <private> failing 0 pending outgoing messages.
+2026-12-22 05:14:38.392 Df accountsd[394:d9e] [com.apple.xpc:connection] [0x97a3757c0] invalidated because the client process (pid 465) either cancelled the connection or exited
+2026-12-22 05:14:38.428 Df accountsd[394:93a] [com.apple.xpc:connection] [0x97a375680] invalidated because the client process (pid 504) either cancelled the connection or exited
+2026-12-22 05:14:38.511 Df accountsd[394:d9e] [com.apple.xpc:connection] [0x97a375b80] invalidated because the client process (pid 1736) either cancelled the connection or exited
+2026-12-22 05:14:39.123 E  appstoreagent[784:153c] [com.apple.network:connection] nw_read_request_report [C1] Receive failed with error "Operation timed out"
+2026-12-22 05:14:39.123 E  appstoreagent[784:153c] [com.apple.network:connection] nw_read_request_report [C1] Receive failed with error "Operation timed out"
+2026-12-22 05:14:39.123 Df appstoreagent[784:153c] [com.apple.network:boringssl] nw_protocol_boringssl_error(2008) [C2:1][0xb82359000] Lower protocol stack error post TLS handshake. [60: <private>]
+2026-12-22 05:14:39.123 E  appstoreagent[784:153c] [com.apple.network:connection] nw_read_request_report [C1] Receive failed with error "Operation timed out"
+2026-12-22 05:14:39.124 Df appstoreagent[784:153c] [com.apple.network:connection] [C1.1.2.1 IPv4#85fe84ab:443 failed channel-flow (satisfied (Path is satisfied), viable, interface: en0, ipv4, dns)] event: flow:disconnect @30.220s, error Operation timed out
+2026-12-22 05:14:39.124 Df appstoreagent[784:153c] [com.apple.network:connection] [C1.1.2 Hostname#e8a255d2:443 failed resolver (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: flow:disconnect @30.220s
+2026-12-22 05:14:39.124 Df appstoreagent[784:153c] [com.apple.network:connection] [C1.1 Hostname#e8a255d2:443 failed transform (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: flow:disconnect @30.220s
+2026-12-22 05:14:39.124 Df appstoreagent[784:153c] [com.apple.network:connection] [C1 IPv4#85fe84ab:443 failed parent-flow (satisfied (Path is satisfied), interface: en0, ipv4, dns)] event: flow:disconnect @30.220s
+2026-12-22 05:14:39.124 Df appstoreagent[784:153c] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C1] reporting state failed error Operation timed out
+2026-12-22 05:14:39.124 Df appstoreagent[784:153c] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C1] reporting state cancelled error Operation timed out
+2026-12-22 05:14:39.532 Df akd[518:20d8] [com.apple.xpc:connection] [0x90e564280] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 05:14:39.533 Df akd[518:20d8] [com.apple.accounts:core] "The connection to ACDAccountStore was invalidated."
+2026-12-22 05:14:39.533 Df accountsd[394:d9d] [com.apple.xpc:connection] [0x97a13f5c0] invalidated because the client process (pid 518) either cancelled the connection or exited
+2026-12-22 05:14:39.533 Df akd[518:11ef] [com.apple.xpc:connection] [0x90e6f4b00] failed to do a bootstrap look-up: xpc_error=[3: No such process]
+2026-12-22 05:14:39.533 Df akd[518:11ef] [com.apple.xpc:connection] [0x90e6f4b00] invalidated after a failed init
+2026-12-22 05:14:39.533 E  akd[518:20d8] [com.apple.apsd:xpc] Connection Invalid for service com.apple.apsd
+2026-12-22 05:14:39.533 Df akd[518:20d8] [com.apple.apsd:connection] invalidationHandler called for <private>
+2026-12-22 05:14:39.533 Df akd[518:11ef] [com.apple.apsd:connection] <private> failing 0 pending outgoing messages.
+2026-12-22 05:14:40.210 Df appstoreagent[784:13fc] [com.apple.xpc:connection] [0xb828dcb40] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 05:14:40.210 Df appstoreagent[784:13fc] [com.apple.accounts:core] "The connection to ACDAccountStore was invalidated."
+2026-12-22 05:14:40.210 Df accountsd[394:93a] [com.apple.xpc:connection] [0x97a376a80] invalidated because the client process (pid 784) either cancelled the connection or exited
+2026-12-22 05:14:40.623 Df accountsd[394:d9e] [com.apple.xpc:connection] [0x97a375cc0] invalidated because the client process (pid 731) either cancelled the connection or exited
+2026-12-22 05:14:40.821 Df accountsd[394:d9d] [com.apple.xpc:connection] [0x97a375e00] invalidated because the client process (pid 516) either cancelled the connection or exited
+2026-12-22 05:14:41.531 Df accountsd[394:93a] [com.apple.xpc:connection] [0x97a376580] invalidated because the client process (pid 456) either cancelled the connection or exited
+2026-12-22 05:14:44.247 Df accountsd[394:d9d] [com.apple.xpc:connection] [0x97a376440] invalidated because the client process (pid 742) either cancelled the connection or exited
+2026-12-22 05:14:44.247 Df accountsd[394:93a] [com.apple.xpc:connection] [0x97a376300] invalidated because the client process (pid 742) either cancelled the connection or exited
