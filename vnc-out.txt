@@ -1,34 +1,76 @@
-== procs ==
- 1915 /System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/ScreenSharingSubscriber.xpc/Contents/MacOS/ScreenSharingSubscriber
- 4878 /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/MacOS/ARDAgent
-14574 cloudflared
 == ws ==
 WebSocket server settings:
   - Listen on :6080
   - Web server. Web root: /tmp/noVNC
   - No SSL/TLS support (no cert file)
   - proxying from :6080 to 127.0.0.1:5900
-== handshake ==
-b'RFB 003.889\n'
-b'041e212423'
+== cf ==
+2026-12-22T04:40:47Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=5b183be4-fb64-4a59-976e-61126c2c7827 status=pass target=region1.v2.argotunnel.com
+2026-12-22T04:40:47Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=5b183be4-fb64-4a59-976e-61126c2c7827 status=pass target=region2.v2.argotunnel.com
+2026-12-22T04:40:47Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=5b183be4-fb64-4a59-976e-61126c2c7827 status=pass target=region1.v2.argotunnel.com
+2026-12-22T04:40:47Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=5b183be4-fb64-4a59-976e-61126c2c7827 status=pass target=region2.v2.argotunnel.com
+2026-12-22T04:40:47Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=5b183be4-fb64-4a59-976e-61126c2c7827 status=pass target=region1.v2.argotunnel.com
+2026-12-22T04:40:47Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=5b183be4-fb64-4a59-976e-61126c2c7827 status=pass target=region2.v2.argotunnel.com
+2026-12-22T04:40:47Z INF precheck component="Cloudflare API" details="API is reachable" run_id=5b183be4-fb64-4a59-976e-61126c2c7827 status=pass target=api.cloudflare.com:443
+2026-12-22T04:40:47Z INF precheck complete hard_fail=false run_id=5b183be4-fb64-4a59-976e-61126c2c7827 suggested_protocol=quic
 == log ==
-2026-12-22 04:41:11.542 Df screensharingd[15172:db4e] supports kerberos
-2026-12-22 04:41:11.542 Df screensharingd[15172:db4e] go into read call
-2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] reached eof
-2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] errno 60 Operation timed out
-2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] read error 60 Operation timed out
-2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] close the connection from viewer authentication thread
-2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] closing index 0
-2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] closing index 0 ptr 0x7f8950009400  fd 7
-2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] going to close 7
-2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] going to log acceleration flag 1
-2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] viewer->fileCopyInfo 0x0
-2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] viewer->mode 0
-2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] set gViewerConnections index 0 to -1
-2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] gViewerConnections[ descriptorIndex ] -1 address 0x1056b87b0 descriptorIndex = 0
-2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] MVS_FreeInfo
-2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] reset gMaxViewerConnection to -1
-2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] unlocked mutexes
-2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] remove timer
-2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] inval  gExitTimerRef 0x7f894e90cbc0
-2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] create gExitTimerRef 0x7f894e90cbc0
+2026-12-22 04:44:30.889 Df screensharingd[19711:105a0] [com.apple.CoreAnalytics:client] Queueing exit procedure onto XPC queue. Any further messages sent will be discarded. activeSendTransactions=0
+2026-12-22 04:44:30.889 Df screensharingd[19711:105c4] sockerrr -1
+2026-12-22 04:44:30.889 Df screensharingd[19711:1059b] going to log acceleration flag 4
+2026-12-22 04:44:30.889 Df screensharingd[19711:10599] [com.apple.CoreAnalytics:client] Cancelling XPC connection. Any further reply handler invocations will not retry messages
+2026-12-22 04:44:30.889 Df screensharingd[19711:10599] [com.apple.xpc:connection] [0x7f9b4000ab10] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 04:44:30.889 Df screensharingd[19711:1059b]  session not accelerated 0
+2026-12-22 04:44:30.889 Df screensharingd[19711:1059b] viewer->fileCopyInfo 0x0
+2026-12-22 04:44:30.889 Df screensharingd[19711:1059b] viewer->mode 0
+2026-12-22 04:44:30.889 Df screensharingd[19711:1059b] check for monitoring 0
+2026-12-22 04:44:30.889 Df screensharingd[19711:1059b] stop monitoring screen changes
+2026-12-22 04:44:30.889 Df screensharingd[19711:105a0] [com.apple.CoreAnalytics:client] Exiting exit handler.
+2026-12-22 04:44:30.889 Df ScreensharingAgent[19717:105bd] Monitor screen changes 13327 want changes 0 current 1 mypid 19717 capture screen 1  current 1
+2026-12-22 04:44:30.889 Df ScreensharingAgent[19717:105bd] enable universal clipboard
+2026-12-22 04:44:30.889 Df ScreensharingAgent[19717:105bd] [com.apple.useractivity:pasteboard-client] Calling in to cancel disable, count: 1
+2026-12-22 04:44:30.889 Df ScreensharingAgent[19717:105bd] [com.apple.useractivity:pasteboard-client] Invalidating connection, count is 0
+2026-12-22 04:44:30.890 Df ScreensharingAgent[19717:105bd] [com.apple.xpc:connection] [0x7f8d3681eaa0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 04:44:30.890 Df ScreensharingAgent[19717:105bd] MonitorScreenChanges 0
+2026-12-22 04:44:30.890 Df ScreensharingAgent[19717:105bd] stop screen capture
+2026-12-22 04:44:30.890 Df ScreensharingAgent[19717:105bd] stop 1 active screen capture streams
+2026-12-22 04:44:30.890 Df ScreensharingAgent[19717:105bd] stop stream 0x7f8d36a736e0
+2026-12-22 04:44:30.890 Df ScreensharingAgent[19717:105bd] (ScreenCaptureKit)  [INFO] -[SCStream stopCaptureWithCompletionHandler:]:749 0x7f8d36a736e0 streamID=<private>
+2026-12-22 04:44:30.890 Df ScreensharingAgent[19717:105bd] (ScreenCaptureKit)  [INFO] SCRemoteQueue_Destroy:261 remoteQueue=0x7f8d36838880
+2026-12-22 04:44:30.890 Df ScreensharingAgent[19717:105bd] (ScreenCaptureKit)  [INFO] SCRemoteQueue_Destroy:261 remoteQueue=0x7f8d36a87ee0
+2026-12-22 04:44:30.890 Df ScreensharingAgent[19717:105bd] (ScreenCaptureKit)  [INFO] SCRemoteQueue_Destroy:261 remoteQueue=0x7f8d36a883d0
+2026-12-22 04:44:30.890 Df ScreensharingAgent[19717:105bd] (ReplayKit)  [INFO] -[RPDaemonProxy stop:transactionID:streamData:withCompletionHandler:]:914
+2026-12-22 04:44:30.890 Df ScreensharingAgent[19717:105bd] going to release 0x7f8d36a892c0
+2026-12-22 04:44:30.891 Df ScreensharingAgent[19717:105bd] mask 1 not set
+2026-12-22 04:44:30.891 Df ScreensharingAgent[19717:105bd] mask 2 not set
+2026-12-22 04:44:30.891 Df ScreensharingAgent[19717:105bd] mask 4 not set
+2026-12-22 04:44:30.891 Df ScreensharingAgent[19717:105bd] mask 8 not set
+2026-12-22 04:44:30.891 Df ScreensharingAgent[19717:105bd] mask 10 not set
+2026-12-22 04:44:30.891 Df ScreensharingAgent[19717:105bd] mask 20 not set
+2026-12-22 04:44:30.891 Df ScreensharingAgent[19717:105bd] mask 40 not set
+2026-12-22 04:44:30.891 Df ScreensharingAgent[19717:105bd] mask 2000 not set
+2026-12-22 04:44:30.891 Df ScreensharingAgent[19717:105bd] mask 10000 not set
+2026-12-22 04:44:30.891 Df ScreensharingAgent[19717:105bd] mask 800000 not set
+2026-12-22 04:44:30.891 Df ScreensharingAgent[19717:105ce] (ReplayKit)  [INFO] -[RPDaemonProxy stopRemoteQueue:type:]:1227
+2026-12-22 04:44:30.891 Df ScreensharingAgent[19717:105ce] (ScreenCaptureKit)  [INFO] -[SCStreamManager stopRemoteQueue:type:]:120 0x7f8d35f09f20 streamId=<private>
+2026-12-22 04:44:30.891 Df ScreensharingAgent[19717:105ce] (ReplayKit)  [INFO] -[RPDaemonProxy stopRemoteQueue:type:]:1227
+2026-12-22 04:44:30.891 Df ScreensharingAgent[19717:105ce] (ScreenCaptureKit)  [INFO] -[SCStreamManager stopRemoteQueue:type:]:120 0x7f8d35f09f20 streamId=<private>
+2026-12-22 04:44:30.891 Df ScreensharingAgent[19717:105ce] (ReplayKit)  [INFO] -[RPDaemonProxy stopRemoteQueue:type:]:1227
+2026-12-22 04:44:30.891 Df ScreensharingAgent[19717:105ce] (ScreenCaptureKit)  [INFO] -[SCStreamManager stopRemoteQueue:type:]:120 0x7f8d35f09f20 streamId=<private>
+2026-12-22 04:44:30.892 Df ScreensharingAgent[19717:105bd] MonitorScreenChanges 0 CapturingScreen 1
+2026-12-22 04:44:30.892 Df ScreensharingAgent[19717:105bd] free opengl info array size 1
+2026-12-22 04:44:30.892 Df ScreensharingAgent[19717:105bd] free entry 0
+2026-12-22 04:44:30.892 Df ScreensharingAgent[19717:105bd] release 0x104b66100
+2026-12-22 04:44:30.892 Df ScreensharingAgent[19717:105bd] release 0x104b661d0
+2026-12-22 04:44:30.892 Df ScreensharingAgent[19717:105bd] done releasing encoding info
+2026-12-22 04:44:30.894 Df ScreensharingAgent[19717:105b0] daemon gone going to exit
+2026-12-22 04:44:30.895 Df ScreensharingAgent[19717:105b0] [com.apple.CoreAnalytics:client] Entering exit handler.
+2026-12-22 04:44:30.895 Df ScreensharingAgent[19717:105b0] [com.apple.CoreAnalytics:client] Queueing exit procedure onto XPC queue. Any further messages sent will be discarded. activeSendTransactions=0
+2026-12-22 04:44:30.895 Df ScreensharingAgent[19717:105ce] stream 0x7f8d36a736e0 stopped with result (null)
+2026-12-22 04:44:30.895 Df ScreensharingAgent[19717:105ce] [com.apple.CoreAnalytics:client] Cancelling XPC connection. Any further reply handler invocations will not retry messages
+2026-12-22 04:44:30.895 Df ScreensharingAgent[19717:105ce] [com.apple.xpc:connection] [0x7f8d35f15120] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 04:44:30.895 Df ScreensharingAgent[19717:105b0] [com.apple.CoreAnalytics:client] Exiting exit handler.
+2026-12-22 04:44:31.722 Df ARDAgent[4878:49d0] Got request for kCurrentStateNotification.  Sending value 6
+2026-12-22 04:44:31.722 Df ARDAgent[4878:49d0] [com.apple.xpc:connection] [0x7fe7ba705040] activating connection: mach=true listener=false peer=false name=com.apple.screensharing.menuextra
+2026-12-22 04:44:31.722 Df ARDAgent[4878:49d0] Post Menu Notification 6
+2026-12-22 04:44:31.944 Df ARDAgent[4878:10486] Got request for kCurrentStateNotification.  Sending value 6
+2026-12-22 04:44:31.944 Df ARDAgent[4878:10486] Post Menu Notification 6
