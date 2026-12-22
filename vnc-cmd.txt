@@ -1,7 +1,1 @@
-/tmp/ui click 512 489
-sleep 1
-osascript -e 'tell application "System Settings" to activate' 2>&1
-sleep 2
-/tmp/ui click 765 509
-sleep 7
-screencapture -x /tmp/sc.png; sips -s format jpeg -Z 1400 /tmp/sc.png --out /tmp/sc.jpg >/dev/null 2>&1; python3 /tmp/ghputb.py /tmp/sc.jpg shot.jpg
+log show --last 2m --style compact --predicate 'process == "akd"' 2>/dev/null | grep -iE "SRP|M2|anisette|attestation|error|2fa|two" | tail -15 | cut -c1-220
