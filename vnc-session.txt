@@ -1,1 +1,8 @@
-stage=screen_sharing up=yes user=runner
+stage=ready
+url=https://ball-perry-brooks-optimization.trycloudflare.com
+novnc=https://ball-perry-brooks-optimization.trycloudflare.com/vnc.html
+user=runner
+password=rWH@z7pgr%9qHWcbs^JuCZrm=K7Vpg6K
+novnc_http=200
+websockify=yes
+ssh=
