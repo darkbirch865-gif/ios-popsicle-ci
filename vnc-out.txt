@@ -1,8 +1,5 @@
-== menubar ==
-Apple, Music, File, Edit, Song, View, Controls, Account, Window, Help
-== window1 ==
-Music, AXStandardWindow, standard window
-== buttons ==
-missing value, missing value, missing value
-== UI ==
-split group, close button, zoom button, minimize button, sheet
+AXScrollArea, AXUnknown, AXUnknown, AXStaticText, scroll area, unknown, unknown, text, missing value, missing value, missing value, missing value
+====
+
+====
+,
