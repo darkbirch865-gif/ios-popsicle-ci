@@ -1,4 +1,1 @@
-739, 726, 69, 18
-static text Not Now of UI element 2 of sheet 1 of window Music of application process Music
-1
-split group, close button, zoom button, minimize button, sheet
+Sign In…, missing value, Join Apple Music…, Upgrade to Family…, Add Family Members…, Manage Family…, Notifications…, Find Friends Settings…, Apps With Access…, Authorizations, missing value, Redeem…, Wish List, Purchased, Check for Available Downloads…
