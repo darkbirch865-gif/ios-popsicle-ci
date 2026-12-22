@@ -1,1 +1,6 @@
-upload 200 160631
+upload 200 194639
+== log ==
+2026-12-22 05:47:24.430 Df akd[518:1bc52] [com.apple.xpc:connection] [0x90e511b00] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-12-22 05:47:33.791 Df akd[518:205a9] [com.apple.xpc:connection] [0x90e6f5700] failed to do a bootstrap look-up: xpc_error=[3: No such process]
+2026-12-22 05:47:33.791 Df akd[518:205a9] [com.apple.xpc:connection] [0x90e6f5700] invalidated after a failed init
+2026-12-22 05:47:33.791 Df akd[518:205a9] [com.apple.apsd:connection] <private> failing 0 pending outgoing messages.
