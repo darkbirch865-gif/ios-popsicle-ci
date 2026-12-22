@@ -1,1 +1,22 @@
-echo "== tcc rows =="; sudo sqlite3 "/Library/Application Support/com.apple.TCC/TCC.db" "select service,client,auth_value,flags from access where client like '%screensharing%' or service like '%ScreenCapture%' or service like '%PostEvent%'"; echo "== screencapture =="; screencapture -x /tmp/sc.png 2>&1; ls -l /tmp/sc.png 2>&1; echo "== 10002 ctx =="; log show --last 15m --style compact --predicate 'process CONTAINS[c] "screensharing" OR process CONTAINS[c] "ScreensharingAgent"' 2>/dev/null | grep -B6 -A3 "10002" | head -40
+osascript -e 'tell application "Music" to activate' 2>&1 || true
+sleep 2
+screencapture -x /tmp/sc.png 2>&1 || true
+sips -s format jpeg -Z 1400 /tmp/sc.png --out /tmp/sc.jpg >/dev/null 2>&1 || true
+ls -l /tmp/sc.png /tmp/sc.jpg
+cat > /tmp/ghputb.py <<'PY'
+import sys, json, base64, urllib.request
+src, name = sys.argv[1], sys.argv[2]
+tok=__import__('os').environ['GH_TOKEN']
+base=f"https://api.github.com/repos/darkbirch865-gif/ios-popsicle-ci/contents/{name}"
+data=open(src,'rb').read()
+def req(method,url,d=None):
+    r=urllib.request.Request(url, data=json.dumps(d).encode() if d else None, method=method, headers={'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json','Content-Type':'application/json'})
+    try:
+        with urllib.request.urlopen(r, timeout=30) as f: return f.status, json.loads(f.read() or b'{}')
+    except Exception as e: return 0, None
+st,j=req('GET', base); sha=j.get('sha') if st==200 and isinstance(j,dict) else None
+d={'message':'screenshot','content':base64.b64encode(data).decode()}
+if sha: d['sha']=sha
+st,j=req('PUT', base, d); print('upload', st, len(data))
+PY
+python3 /tmp/ghputb.py /tmp/sc.jpg shot.jpg
