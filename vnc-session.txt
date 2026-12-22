@@ -1,1 +1,1 @@
-stage=start 03:59:10
+stage=screen_sharing up=yes user=runner
