@@ -1,4 +1,4 @@
-menu item Sign In… of menu Account of menu bar item Account of menu bar 1 of application process Music
-1
-2
-Music, Window
+Window, AXWindow, AXStandardWindow, standard window
+text, text, Personal Data Use, Your searches, browsing, purchases, and device trust score help improve the service and prevent fraud. If you subscribe, we also use your music library and what you play to personalize your experience and send you notifications. Your device serial number may be used to check eligibility for offers. See how your data is managed…, button, close button, zoom button, minimize button, text
+Welcome to Apple Music, The new home for music on your Mac. All the music you’ve added or purchased from iTunes is all right here., Window
+,
