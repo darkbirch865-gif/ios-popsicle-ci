@@ -1,3 +1,5 @@
-/tmp/ui click 512 545
+/tmp/ui click 324 619
 sleep 2
+osascript -e 'tell application "System Events" to tell process "Music" to click menu item "Sign In…" of menu 1 of menu bar item "Account" of menu bar 1' 2>&1 | head -2
+sleep 3
 screencapture -x /tmp/sc.png; sips -s format jpeg -Z 1400 /tmp/sc.png --out /tmp/sc.jpg >/dev/null 2>&1; python3 /tmp/ghputb.py /tmp/sc.jpg shot.jpg
