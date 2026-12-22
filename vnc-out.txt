@@ -1,3 +1,1 @@
-menu item Sign In… of menu Account of menu bar item Account of menu bar 1 of application process Music
-upload 200 84544
-, Music, Window
+upload 200 85642
