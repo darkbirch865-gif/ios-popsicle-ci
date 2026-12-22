@@ -1,9 +1,4 @@
-/tmp/ui click 618 472
-sleep 1
-/tmp/ui type "Fyq0118."
-sleep 1
-/tmp/ui key 36
-sleep 7
+sleep 5
 screencapture -x /tmp/sc.png; sips -s format jpeg -Z 1400 /tmp/sc.png --out /tmp/sc.jpg >/dev/null 2>&1; python3 /tmp/ghputb.py /tmp/sc.jpg shot.jpg
 echo "== log =="
-log show --last 1m --style compact --predicate 'process == "akd"' 2>/dev/null | grep -iE "SRP|M2|error|fail|two|2fa|server" | tail -6 | cut -c1-250
+log show --last 2m --style compact --predicate 'process == "akd"' 2>/dev/null | grep -iE "SRP|M2|error|fail|two|2fa|server|verified" | tail -10 | cut -c1-250
