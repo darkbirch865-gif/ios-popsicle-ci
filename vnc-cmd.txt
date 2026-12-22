@@ -1,1 +1,17 @@
-osascript -e 'tell application "System Events" to tell process "Music" to tell window 2 to get {name, role, subrole, description}' 2>&1 | head -2; osascript -e 'tell application "System Events" to tell process "Music" to tell window 2 to get description of every UI element' 2>&1 | cut -c1-600; osascript -e 'tell application "System Events" to tell process "Music" to tell window 2 to get value of every static text' 2>&1 | cut -c1-600; osascript -e 'tell application "System Events" to tell process "Music" to tell window 2 to get {role, description} of every text field' 2>&1 | cut -c1-300
+cat > /tmp/ocr.swift <<'SWIFT'
+import Foundation
+import Vision
+import AppKit
+let url = URL(fileURLWithPath: CommandLine.arguments[1])
+guard let img = NSImage(contentsOf: url), let cg = img.cgImage(forProposedRect: nil, context: nil, hints: nil) else { exit(1) }
+let req = VNRecognizeTextRequest { request, error in
+  guard let obs = request.results as? [VNRecognizedTextObservation] else { return }
+  for o in obs { if let t = o.topCandidates(1).first { print(String(format:"%.2f %.2f %.2f %.2f", o.boundingBox.origin.x, o.boundingBox.origin.y, o.boundingBox.width, o.boundingBox.height), t.string) } }
+}
+req.recognitionLevel = .accurate
+req.recognitionLanguages = ["zh-Hans","en-US"]
+let handler = VNImageRequestHandler(cgImage: cg, options: [:])
+try handler.perform([req])
+SWIFT
+screencapture -x /tmp/sc.png
+swift /tmp/ocr.swift /tmp/sc.png 2>&1 | head -60
