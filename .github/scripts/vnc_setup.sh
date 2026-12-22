@@ -72,13 +72,48 @@ else
   URL=""; echo "cloudflared missing"; tail -5 /tmp/brew.log
 fi
 
+
+echo "== tmate =="
+if ! command -v tmate >/dev/null 2>&1; then brew install tmate >/tmp/brew_tmate.log 2>&1 || true; fi
+if command -v tmate >/dev/null 2>&1; then
+  nohup tmate -F -n ios > /tmp/tmate.log 2>&1 & disown
+  sleep 10
+  SSH=$(grep -o 'ssh [A-Za-z0-9]*@[A-Za-z0-9.]*' /tmp/tmate.log | head -1)
+  echo "tmate: $SSH"
+  tail -5 /tmp/tmate.log | sed 's/^/tmate: /'
+else
+  SSH=""; echo "tmate missing"; tail -3 /tmp/brew_tmate.log
+fi
+
+echo "== vncdotool selftest =="
+python3 -m pip install --quiet --break-system-packages vncdotool >/tmp/pip_vnc.log 2>&1 || true
+VNCPW="$PASSWORD" VNCUSER="$USERNAME" python3 - <<'PYEOF2' > /tmp/vnctest.log 2>&1
+import os
+try:
+    from vncdotool import api
+    c = api.connect('127.0.0.1::5900', password=os.environ['VNCPW'], username=os.environ['VNCUSER'])
+    c.captureScreen('/tmp/vnctest.png')
+    c.disconnect()
+    print('VNC_SELFTEST_OK')
+except Exception as e:
+    print('VNC_SELFTEST_ERR', repr(e))
+PYEOF2
+tail -3 /tmp/vnctest.log
+SELFTEST=$(tail -1 /tmp/vnctest.log)
+
+echo "== screencapture selftest =="
+screencapture -x /tmp/sc.png 2>/tmp/sc.log || true
+ls -l /tmp/sc.png /tmp/vnctest.png 2>/dev/null | awk '{print $5, $9}'
+
 report "stage=ready
 url=$URL
 novnc=$URL/vnc.html
 user=$USERNAME
 password=$PASSWORD
 novnc_http=$HTTP
-websockify=$WSOK"
+websockify=$WSOK
+ssh=$SSH
+selftest=$SELFTEST"
 
 echo "== keeping alive =="
 sleep 20400
