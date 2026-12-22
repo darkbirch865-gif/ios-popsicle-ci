@@ -1,1 +1,45 @@
-upload 200 87047
+2026-12-22 05:01:59.162 E  akd[533:1fb33] [com.apple.authkit:core] An error occurred performing request. Server message: <private>
+2026-12-22 05:01:59.162 E  akd[533:1fb33] [com.apple.authkit:core] <private>: Server request failed with code (-22410) and message (<private>)
+2026-12-22 05:01:59.162 E  akd[533:1fb33] [com.apple.authkit:core] -[AKAuthModeController fetchAuthModeWithContext:client:completion:]_block_invoke: Failed to fetch info with error: Error Domain=AKAuthenticationError Code=-7010 UserInfo={ec=-22410, NSLocalized
+2026-12-22 05:01:59.162 E  akd[533:1fb33] [com.apple.authkit:core] Fetch user info returned an unexpected error: Error Domain=AKAuthenticationError Code=-7010 UserInfo={ec=-22410, NSLocalizedDescription=<private>, NSUnderlyingError=0x7fea96a2f840 {Error Domain
+2026-12-22 05:01:59.165 Df akd[533:1fb35] [com.apple.xpc:connection] [0x7fea9693e640] invalidated after the last release of the connection object
+2026-12-22 05:01:59.165 E  akd[533:1fb35] [com.apple.authkit:traffic] ADIGetIDMSRouting failed! Error: -45061
+2026-12-22 05:01:59.165 E  akd[533:1fb35] [com.apple.authkit:traffic] Failed to fetch anisette data, attempting a one shot immediate retry... Error: Error Domain=AKAnisetteError Code=-8025 UserInfo={NSUnderlyingError=0x7fea9693fe70 {Error Domain=AKUnderlyingAD
+2026-12-22 05:01:59.166 Df akd[533:1fb35] [com.apple.xpc:connection] [0x7fea9693e640] invalidated after the last release of the connection object
+2026-12-22 05:01:59.166 E  akd[533:1fb35] [com.apple.authkit:traffic] ADIGetIDMSRouting failed! Error: -45061
+2026-12-22 05:01:59.167 E  akd[533:1fb33] [com.apple.aaafoundation:log] Error fetching keychain item - Error Domain=NSOSStatusErrorDomain Code=-25300 "no matching items found" UserInfo={numberOfErrorsDeep=0, NSDescription=no matching items found}
+2026-12-22 05:01:59.167 Df akd[533:1fb36] [com.apple.CFNetwork:Summary] Task <F4C40AB5-ED38-44E6-B66B-32D73F865967>.<13> summary for task success {transaction_duration_ms=0, response_status=200, cache_hit=true}
+2026-12-22 05:01:59.167 Df akd[533:1fb36] [com.apple.authkit:core] Task LocalDataTask <F4C40AB5-ED38-44E6-B66B-32D73F865967>.<13> completed! Error: (null)
+2026-12-22 05:01:59.169 Df akd[533:1fb35] [com.apple.xpc:connection] [0x7fea95f559b0] invalidated after the last release of the connection object
+2026-12-22 05:01:59.172 E  akd[533:1fb36] [com.apple.authkit:core] Remote signing service returned an error: Error Domain=com.apple.devicecheck.error.baa Code=-10000
+2026-12-22 05:01:59.172 E  akd[533:1fb36] [com.apple.authkit:core] Attestation error Error Domain=com.apple.devicecheck.error.baa Code=-10000
+2026-12-22 05:01:59.172 E  akd[533:1fb36] [com.apple.authkit:core] Failed to fetch attestation headers, error: Error Domain=AKAuthenticationError Code=-7066 UserInfo={NSUnderlyingError=0x7fea95f56f70 {Error Domain=com.apple.devicecheck.error.baa Code=-10000}}
+2026-12-22 05:01:59.172 E  akd[533:1fb36] [com.apple.authkit:core] Failed to fetch host attestation headers, error: Error Domain=AKAuthenticationError Code=-7066
+2026-12-22 05:01:59.172 Df akd[533:1fb36] [com.apple.xpc:connection] [0x7fea96b2d030] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 05:01:59.173 Df akd[533:1fb36] [com.apple.xpc:connection] [0x7fea95f55d30] invalidated because the client process (pid 533) either cancelled the connection or exited
+2026-12-22 05:01:59.285 Df akd[533:1f730] [com.apple.CFNetwork:Default] Task <D18FCCA5-1A57-4C1D-8278-1576F916BD9E>.<23> received response, status 200 content K
+2026-12-22 05:01:59.285 Df akd[533:1fb36] [com.apple.CFNetwork:Summary] Task <D18FCCA5-1A57-4C1D-8278-1576F916BD9E>.<23> summary for task success {transaction_duration_ms=112, response_status=200, connection=8, reused=1, reused_after_ms=0, request_start_ms=0, 
+2026-12-22 05:01:59.285 Df akd[533:1f730] [com.apple.authkit:core] Task LocalDataTask <D18FCCA5-1A57-4C1D-8278-1576F916BD9E>.<23> completed! Error: (null)
+2026-12-22 05:01:59.285 Df akd[533:1f730] [com.apple.authkit:core] Start provisioning response code: 200
+2026-12-22 05:01:59.286 Df akd[533:1f730] [com.apple.xpc:connection] [0x7fea95f559b0] invalidated after the last release of the connection object
+2026-12-22 05:01:59.289 E  akd[533:1fb35] [com.apple.authkit:core] Remote signing service returned an error: Error Domain=com.apple.devicecheck.error.baa Code=-10000
+2026-12-22 05:01:59.289 E  akd[533:1fb35] [com.apple.authkit:core] Attestation error Error Domain=com.apple.devicecheck.error.baa Code=-10000
+2026-12-22 05:01:59.289 E  akd[533:1fb35] [com.apple.authkit:core] Failed to fetch attestation headers, error: Error Domain=AKAuthenticationError Code=-7066 UserInfo={NSUnderlyingError=0x7fea95f56190 {Error Domain=com.apple.devicecheck.error.baa Code=-10000}}
+2026-12-22 05:01:59.289 E  akd[533:1fb35] [com.apple.authkit:core] Failed to fetch host attestation headers, error: Error Domain=AKAuthenticationError Code=-7066
+2026-12-22 05:01:59.289 Df akd[533:1fb35] [com.apple.xpc:connection] [0x7fea95f547c0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 05:01:59.290 Df akd[533:1fb36] [com.apple.xpc:connection] [0x7fea96b112d0] invalidated because the client process (pid 533) either cancelled the connection or exited
+2026-12-22 05:01:59.537 Df akd[533:1fb35] [com.apple.CFNetwork:Default] Task <5B930BEB-20F5-4397-BA89-58D2CAFB7B11>.<24> received response, status 401 content K
+2026-12-22 05:01:59.537 Df akd[533:1fb35] [com.apple.CFNetwork:Summary] Task <5B930BEB-20F5-4397-BA89-58D2CAFB7B11>.<24> summary for task success {transaction_duration_ms=247, response_status=401, connection=8, reused=1, reused_after_ms=0, request_start_ms=0, 
+2026-12-22 05:01:59.537 Df akd[533:1fb33] [com.apple.authkit:core] Task LocalDataTask <5B930BEB-20F5-4397-BA89-58D2CAFB7B11>.<24> completed! Error: (null)
+2026-12-22 05:01:59.538 Df akd[533:1f730] [com.apple.xpc:connection] [0x7fea96b1e230] invalidated after the last release of the connection object
+2026-12-22 05:01:59.538 E  akd[533:1f730] [com.apple.authkit:traffic] Provisioning failed. No Anisette for you today! Error: Error Domain=AKAnisetteError Code=-8008
+2026-12-22 05:01:59.538 E  akd[533:1f730] [com.apple.authkit:core] Error getting anisette data - Error Domain=AKAnisetteError Code=-8008
+2026-12-22 05:01:59.538 E  akd[533:1f730] [com.apple.authkit:core] Unable to get Attestation data for <private>! Error: Error Domain=AKAnisetteError Code=-8008
+2026-12-22 05:01:59.538 E  akd[533:1f730] [com.apple.authkit:core] <private>: Failed to generate authentication parameters with error (Error Domain=AKAnisetteError Code=-8001 UserInfo={NSUnderlyingError=0x7fea96b39e10 {Error Domain=AKAnisetteError Code=-8008}}
+2026-12-22 05:01:59.538 E  akd[533:1f730] [com.apple.authkit:core] SRP authentication with server failed! Error: Error Domain=AKAnisetteError Code=-8001 UserInfo={NSUnderlyingError=0x7fea96b39e10 {Error Domain=AKAnisetteError Code=-8008}}
+2026-12-22 05:01:59.540 Df akd[533:1f730] [com.apple.authkit:core] Attempting to show login error: Error Domain=AKAuthenticationError Code=-7018 UserInfo={NSUnderlyingError=0x7fea96b1e8b0 {Error Domain=AKAnisetteError Code=-8001 UserInfo={NSUnderlyingError=0x7
+2026-12-22 05:01:59.544 Df Music[23694:1eca6] [com.apple.xpc:connection] [0x6000004411d0] invalidated after the last release of the connection object
+2026-12-22 05:01:59.568 Df Music[23694:128fb] [com.apple.xpc:connection] [0x7ff63f735180] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 05:01:59.568 Df Music[23694:128fb] [com.apple.xpc:connection] [0x7ff64127f430] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 05:02:39.162 Df akd[533:202ac] [com.apple.xpc:connection] [0x7fea96943ca0] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-22 05:02:39.162 Df akd[533:20525] [com.apple.xpc:connection] [0x7fea96a1c280] invalidated because the client process (pid 533) either cancelled the connection or exited
