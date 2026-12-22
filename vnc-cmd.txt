@@ -1,1 +1,1 @@
-echo "== ws =="; tail -20 /tmp/websockify.log; echo "== cf =="; tail -8 /tmp/cloudflared.log; echo "== log =="; log show --last 3m --style compact --predicate 'process CONTAINS[c] "screensharing" OR process CONTAINS[c] "ARDAgent"' 2>/dev/null | tail -60
+log show --last 8m --style compact --predicate 'process CONTAINS[c] "screensharing" OR process CONTAINS[c] "ARDAgent"' 2>/dev/null | grep -iE "auth|fail|error|denied|reject|eof|refus|invalid|password|session|viewer|accept|closed|disconnect|permission|wrong|tcc" | tail -70
