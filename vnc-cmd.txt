@@ -1,3 +1,4 @@
-log config --help 2>&1 | head -20
-echo "== now =="
-log show --last 2m --style compact --predicate 'process == "akd"' 2>/dev/null | grep -iE "SRP|M2|error|fail|server" | tail -12 | cut -c1-300
+log config --help 2>&1 | sed -n '20,45p'
+echo "== try enable =="
+sudo log config --process akd --mode "private_data:on" 2>&1 | head -3
+sudo log config --status 2>&1 | head -5
