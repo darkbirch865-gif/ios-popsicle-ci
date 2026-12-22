@@ -1,6 +1,8 @@
-== test1 ==
-Finder, Music
-== test2 ==
-Music, Window
-== frontmost ==
-Music
+== menubar ==
+Apple, Music, File, Edit, Song, View, Controls, Account, Window, Help
+== window1 ==
+Music, AXStandardWindow, standard window
+== buttons ==
+missing value, missing value, missing value
+== UI ==
+split group, close button, zoom button, minimize button, sheet
