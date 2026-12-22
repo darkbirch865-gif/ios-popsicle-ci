@@ -1,1 +1,7 @@
-upload 200 196201
+upload 200 195092
+== log ==
+2026-12-22 05:51:47.113 Df akd[518:24e30] [com.apple.authkit:core] Failed to refresh context locally with error: (null)
+2026-12-22 05:51:47.114 Df akd[518:24e30] [com.apple.authkit:core] Attempting to show login error: Error Domain=AKAuthenticationError Code=-7012
+2026-12-22 05:52:22.139 Df akd[518:24e30] [com.apple.authkit:core] Successfully obtained password. Time for SRP auth.
+* Server Timestamp: Tue Dec 22 05:13:53 2026
+2026-12-22 05:52:22.203 Df akd[518:256ed] [com.apple.authkit:signpost] END [129] 0.060492s:VMHostBAASigning  Error=__##__signpost.telemetry#____#number2#_##_#0##__##
