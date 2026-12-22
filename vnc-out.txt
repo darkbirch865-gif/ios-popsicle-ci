@@ -1,5 +1,2 @@
-2026-12-22 05:32:45.628 Df akd[518:10fda] [com.apple.AppleIDAuthSupport:general] -[AIASSession URLSession:task:didCompleteWithError:]: <private>: <private>: (null)
-2026-12-22 05:32:45.628 Df akd[518:1179e] [com.apple.AppleIDAuthSupport:general] AppleIDAuthSupport: setError: 2:M2 missing (bad password)
-2026-12-22 05:32:45.628 E  akd[518:1179e] [com.apple.authkit:core] SRP authentication with server failed! Error: Error Domain=com.apple.AppleIDAuthSupport Code=2 UserInfo={NSDescription=<private>, Sta
-2026-12-22 05:32:45.629 Df akd[518:1179e] [com.apple.authkit:core] Attempting to show login error: Error Domain=AKAuthenticationError Code=-7006 UserInfo={NSLocalizedDescription=<private>, NSUnderlyin
-upload 200 148766
+upload 200 188449
+Finder, Music, System Settings
