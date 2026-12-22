@@ -1,5 +1,6 @@
-date; ps -p 518 -o pid,lstart,etime,command 2>&1 | head -3
-sudo kill -9 518 2>&1; echo "kill9 rc=$?"
-sleep 3
-ps ax -o pid,lstart,command | grep -E "akd|AppleVirtualPlatformIdentity" | grep -v grep | head -6
+APID=$(pgrep -x akd | head -1); echo "akd pid $APID"
+sudo ps eww -p $APID 2>/dev/null | tr ' ' '\n' | grep -i DYLD | head -3
+log show --last 1m --style compact --predicate 'process == "akd"' 2>/dev/null | grep -i -E "dyld|insert|library" | head -5
+sudo pkill -9 -f AppleVirtualPlatformIdentity 2>/dev/null; sleep 2
+ps ax -o pid,command | grep -E "AppleVirtualPlatformIdentity" | grep -v grep | head -3
 echo marker:; cat /tmp/fakevmm_loaded.log 2>/dev/null | tail -5
