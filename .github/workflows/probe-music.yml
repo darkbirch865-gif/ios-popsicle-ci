@@ -1,0 +1,22 @@
+name: probe-music
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: macos-15-intel
+    steps:
+      - name: info
+        run: |
+          set -x
+          id
+          sudo -n true && echo SUDO_OK || echo SUDO_NO
+          sw_vers
+          ls -d /System/Applications/Music.app || true
+          ls /System/Applications | head -30
+          open -a Music 2>&1 || true
+          sleep 5
+          pgrep -x Music && echo MUSIC_RUNNING || echo MUSIC_NOT_RUNNING
+          who
+          launchctl print gui/$(id -u) 2>/dev/null | head -5 || true
+          system_profiler SPDisplaysDataType 2>/dev/null | head -20 || true
+          ls /Users/runner/Library/Application\ Support/com.apple.TCC 2>/dev/null | head || true
+          echo done
