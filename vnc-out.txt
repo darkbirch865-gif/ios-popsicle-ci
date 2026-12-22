@@ -1,8 +1,5 @@
-/tmp/libfakevmm.dylib: replacing existing signature
--rwxr-xr-x  1 runner  wheel  52176 Dec 22 06:04 /tmp/libfakevmm.dylib
-after kill:
+killall rc=0
   518 /System/Library/PrivateFrameworks/AuthKit.framework/Versions/A/Support/akd
-  535 /System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/XPCServices/AppleVirtualPlatformIdentityService.xpc/Contents/MacOS/com.apple.Virtualization.AppleVirtualPlatformIdentity
-  637 /System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/XPCServices/AppleVirtualPlatformIdentityService.xpc/Contents/MacOS/com.apple.Virtualization.AppleVirtualPlatformIdentity
-  712 /System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/XPCServices/AppleVirtualPlatformIdentityService.xpc/Contents/MacOS/com.apple.Virtualization.AppleVirtualPlatformIdentity
 marker:
+env:
+/tmp/libfakevmm.dylib
