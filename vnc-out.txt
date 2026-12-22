@@ -1,4 +1,16 @@
-kern.hv_vmm_present: 1
-sysctl: unknown oid 'kern.hibernatecount'
-sysctl: oid 'kern.hv_vmm_present' is read only
-kern.hv_vmm_present: 1
+== /usr/libexec/akd
+== /System/Library/PrivateFrameworks/AppleIDAuthSupport.framework/Versions/A/AppleIDAuthSupport
+== /System/Library/PrivateFrameworks/AuthKit.framework/Versions/A/AuthKit
+== /System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/AppleVirtualPlatform
+== frameworks
+AppleVirtualPlatform.framework
+DeviceIdentity.framework
+MobileIdentityServiceUI.framework
+ParavirtualizedANE.framework
+ProfileValidatedAppIdentity.framework
+SiriIdentityInternal.framework
+SiriVirtualDeviceResolution.framework
+VideoToolboxParavirtualizationSupport.framework
+VirtualGarage.framework
+== boot-args
+boot-args	
