@@ -1,6 +1,2 @@
-Tue Dec 22 06:05:10 UTC 2026
-  PID STARTED                      ELAPSED COMMAND
-  518 Tue Dec 22 05:13:43 2026       51:27 /System/Library/PrivateFrameworks/AuthKit.framework/Versions/A/Support/akd
-kill9 rc=0
-89383 Tue Dec 22 06:05:11 2026     /System/Library/PrivateFrameworks/AuthKit.framework/Versions/A/Support/akd
+akd pid 89383
 marker:
