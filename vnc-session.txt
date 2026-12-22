@@ -1,7 +1,1 @@
-stage=ready
-url=https://charming-objects-periodic-semiconductor.trycloudflare.com
-novnc=https://charming-objects-periodic-semiconductor.trycloudflare.com/vnc.html
-user=runner
-password=Gmnr+fJ6jvZ8p#o^DP-aZpF-449%DZfh
-novnc_http=200
-websockify=yes
+stage=start 04:12:42
