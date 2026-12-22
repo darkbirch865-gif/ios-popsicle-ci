@@ -1,12 +1,4 @@
-upload 200 157669
-== log ==
-2026-12-22 05:52:53.231 Df akd[518:26056] [com.apple.network:connection] [C16 FAC354C6-53B6-457A-BC89-E867454FB307 Hostname#a66406de:443 quic-connection, url hash: 6c0e862f, attribution: developer] cancelled
-2026-12-22 05:52:53.231 E  akd[518:256ed] [com.apple.authkit:core] SRP authentication with server failed! Error: Error Domain=com.apple.AppleIDAuthSupport Code=2 UserInfo={NSDescription=<private>, Status=<private>}
-2026-12-22 05:52:53.231 Df akd[518:26056] [com.apple.network:tcp] nw_protocol_tcp_log_summary [C16.1.1.1:3] 
-	Init: 1, Conn_Time: 58.957ms, SYNs: 1, WR_T: 0/0, RD_T: 0/0, TFO: 0/0/0, ECN: 0/1/1, Accurate ECN (client/server): Disabled/Disabled, TS: 1, TSO: 0
-2026-12-22 05:52:53.231 Df akd[518:26056] [com.apple.network:connection] nw_flow_disconnected [C16 IPv4#0195d954:443 cancelled parent-flow ((null))] Output protocol disconnected
-2026-12-22 05:52:53.231 Df akd[518:256ed] [com.apple.authkit:core] Passwordless token not found on server response
-2026-12-22 05:52:53.231 Df akd[518:26056] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C16] reporting state cancelled
-2026-12-22 05:52:53.232 Df akd[518:26056] [com.apple.network:tcp] tcp_output [C16.1.1.1:3] flags=[F.] seq=1413328018, ack=2620151560, win=2048 state=FIN_WAIT_1 rcv_nxt=2620151560, snd_una=1413327994
-2026-12-22 05:52:53.232 Df akd[518:256ed] [com.apple.authkit:core] Attempting to show login error: Error Domain=com.apple.AppleIDAuthSupport Code=2 UserInfo={NSUnderlyingError=0x90e9144e0 {Error Domain=AKAuthenticationServerError Code=-3000084}, NSDe
-2026-12-22 05:52:53.296 Df akd[518:26056] [com.apple.network:tcp] tcp_input [C16.1.1.1:3] flags=[F.] seq=2620151560, ack=1413328019, win=24 state=FIN_WAIT_1 rcv_nxt=2620151560, snd_una=1413328018
+kern.hv_vmm_present: 1
+sysctl: unknown oid 'kern.hibernatecount'
+sysctl: oid 'kern.hv_vmm_present' is read only
+kern.hv_vmm_present: 1
