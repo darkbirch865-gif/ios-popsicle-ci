@@ -1,8 +1,1 @@
-
-    level                         off | default | info | debug
-    persist                       off | default | info | debug
-    stream                        live | default
-
-== try enable ==
-log: Invalid Modes 'private_data:on'
-System mode = INFO
+upload 200 151472
