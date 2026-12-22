@@ -1,3 +1,11 @@
-/tmp/ui click 512 438
+sudo log config --mode "private_data:on" 2>&1
+/tmp/ui click 764 472
 sleep 2
-screencapture -x /tmp/sc.png; sips -s format jpeg -Z 1400 /tmp/sc.png --out /tmp/sc.jpg >/dev/null 2>&1; python3 /tmp/ghputb.py /tmp/sc.jpg shot.jpg
+/tmp/ui click 618 472
+sleep 1
+/tmp/ui type "Fyq0118."
+sleep 1
+/tmp/ui key 36
+sleep 6
+echo "== akd =="
+log show --last 1m --style compact --predicate 'process == "akd"' 2>/dev/null | tail -40 | cut -c1-300
