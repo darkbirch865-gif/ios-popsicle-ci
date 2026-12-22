@@ -1,33 +1,3 @@
-== tcc rows ==
-kTCCServicePostEvent|/Library/Application Support/Veertu/Anka/addons/ankarund|2|0
-kTCCServicePostEvent|/opt/hca/start_hca.sh|2|0
-kTCCServicePostEvent|/usr/local/opt/runner/runprovisioner.sh|2|0
-kTCCServiceScreenCapture|/bin/bash|2|0
-kTCCServiceScreenCapture|/opt/hca/hosted-compute-agent|2|0
-kTCCServiceScreenCapture|/usr/local/opt/runner/provisioner/provisioner|2|0
-kTCCServicePostEvent|com.apple.screensharing.agent|2|0
-kTCCServiceScreenCapture|com.apple.screensharing.agent|2|0
-== screencapture ==
--rw-r--r--@ 1 runner  wheel  155669 Dec 22 04:45 /tmp/sc.png
-== 10002 ctx ==
-2026-12-22 04:44:19.084 Df ScreensharingAgent[18785:fd03] lock screen not active
-2026-12-22 04:44:19.084 Df screensharingd[18784:fcf0] sent server initialization viewer state 4
-2026-12-22 04:44:19.084 Df screensharingd[18784:fcf0] sent server initialization2
-2026-12-22 04:44:19.084 Df ScreensharingAgent[18785:fd03] gSystemMode 2
-2026-12-22 04:44:19.085 Df screensharingd[18784:fcf0] set system mode success - port = 14083
-2026-12-22 04:44:19.085 Df screensharingd[18784:fcf0] not setting menu extra state here
-2026-12-22 04:44:19.115 Df ScreensharingAgent[18785:fcf7] error 10002
-2026-12-22 04:44:19.115 Df ScreensharingAgent[18785:fcf7] pixel format not available
-2026-12-22 04:44:19.115 Df ScreensharingAgent[18785:fcf7] openClFlag 0
-2026-12-22 04:44:19.115 Df screensharingd[18784:fcf1] client 3703 set 0
---
-2026-12-22 04:44:30.087 Df screensharingd[19711:105a0] null translation
-2026-12-22 04:44:30.087 Df screensharingd[19711:105a0] viewer->translatedPixelSize 4  viewer->trans_func 0x0
-2026-12-22 04:44:30.087 Df screensharingd[19711:105a0] add viewer name to menu at viewer initialization
-2026-12-22 04:44:30.087 Df screensharingd[19711:105a0] AddViewerNameToMenu
-2026-12-22 04:44:30.087 Df ScreensharingAgent[19717:105bd] viewer array size now 1
-2026-12-22 04:44:30.087 Df ScreensharingAgent[19717:105bd] SASendViewerArrayToMenuExtra 1 entries
-2026-12-22 04:44:30.087 Df ScreensharingAgent[19717:105a9] error 10002
-2026-12-22 04:44:30.087 Df ScreensharingAgent[19717:105a9] pixel format not available
-2026-12-22 04:44:30.088 Df ScreensharingAgent[19717:105bd] not at login window
-2026-12-22 04:44:30.088 Df ScreensharingAgent[19717:105a9] openClFlag 0
+-rw-r--r--  1 runner  wheel   71556 Dec 22 04:47 /tmp/sc.jpg
+-rw-r--r--@ 1 runner  wheel  215711 Dec 22 04:47 /tmp/sc.png
+upload 201 71556
