@@ -1,12 +1,3 @@
-/tmp/ui click 549 274
-sleep 1
-for i in $(seq 1 30); do /tmp/ui key 51; done
-/tmp/ui type "darkbirch865@gmail.com"
-sleep 1
-/tmp/ui key 36
-sleep 3
-/tmp/ui type "Fyq0118。"
-sleep 1
-/tmp/ui key 36
-sleep 8
+sleep 4
+log show --last 1m --style compact --predicate 'process == "akd"' 2>/dev/null | grep -iE "SRP|M2|error" | tail -4 | cut -c1-200
 screencapture -x /tmp/sc.png; sips -s format jpeg -Z 1400 /tmp/sc.png --out /tmp/sc.jpg >/dev/null 2>&1; python3 /tmp/ghputb.py /tmp/sc.jpg shot.jpg
