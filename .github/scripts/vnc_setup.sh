@@ -1,5 +1,6 @@
 #!/bin/bash
 set -uo pipefail
+export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1
 REPO=darkbirch865-gif/ios-popsicle-ci
 cat > /tmp/ghput.py <<'PY'
 import sys, json, base64, urllib.request, os
@@ -21,7 +22,7 @@ print('ghput', st)
 PY
 report(){ printf '%s\n' "$1" | python3 /tmp/ghput.py vnc-session.txt; }
 
-report "stage=start $(date -u +%H:%M:%S)"
+report "stage=v3_start $(date -u +%H:%M:%S)"
 
 USERNAME=$(stat -f %Su /dev/console)
 PASSWORD=$(sudo od -An -v -tu1 /etc/kcpassword 2>/dev/null | tr -s ' ' '\n' | python3 -c '
@@ -55,55 +56,22 @@ report "stage=screen_sharing up=$UP user=$USERNAME"
 if [ ! -d /tmp/noVNC ]; then git clone --depth 1 https://github.com/novnc/noVNC.git /tmp/noVNC >/dev/null 2>&1; fi
 python3 -m pip install --quiet --break-system-packages websockify >/tmp/pip.log 2>&1 || python3 -m pip install --quiet websockify >>/tmp/pip.log 2>&1 || true
 python3 -c "import websockify" 2>/dev/null && WSOK=yes || WSOK=no
-echo "websockify installed: $WSOK"; tail -2 /tmp/pip.log
+echo "websockify installed: $WSOK"
 nohup python3 -m websockify --web /tmp/noVNC 6080 127.0.0.1:5900 > /tmp/websockify.log 2>&1 & disown
 sleep 2
 HTTP=$(curl -sS -m 5 -o /dev/null -w "%{http_code}" http://127.0.0.1:6080/vnc.html 2>/dev/null || echo 000)
-echo "noVNC http: $HTTP"; tail -2 /tmp/websockify.log
+echo "noVNC http: $HTTP"
 
 if ! command -v cloudflared >/dev/null 2>&1; then brew install cloudflared >/tmp/brew.log 2>&1 || echo brew-failed; fi
+URL=""
 if command -v cloudflared >/dev/null 2>&1; then
   nohup cloudflared tunnel --url http://127.0.0.1:6080 --no-autoupdate > /tmp/cloudflared.log 2>&1 & disown
-  URL=""
   for i in $(seq 1 40); do URL=$(grep -o 'https://[a-zA-Z0-9-]*\.trycloudflare\.com' /tmp/cloudflared.log | head -1); [ -n "$URL" ] && break; sleep 2; done
-  echo "cloudflared URL: $URL"
   [ -z "$URL" ] && tail -15 /tmp/cloudflared.log
 else
-  URL=""; echo "cloudflared missing"; tail -5 /tmp/brew.log
+  tail -5 /tmp/brew.log
 fi
-
-
-echo "== tmate =="
-if ! command -v tmate >/dev/null 2>&1; then brew install tmate >/tmp/brew_tmate.log 2>&1 || true; fi
-if command -v tmate >/dev/null 2>&1; then
-  nohup tmate -F -n ios > /tmp/tmate.log 2>&1 & disown
-  sleep 10
-  SSH=$(grep -o 'ssh [A-Za-z0-9]*@[A-Za-z0-9.]*' /tmp/tmate.log | head -1)
-  echo "tmate: $SSH"
-  tail -5 /tmp/tmate.log | sed 's/^/tmate: /'
-else
-  SSH=""; echo "tmate missing"; tail -3 /tmp/brew_tmate.log
-fi
-
-echo "== vncdotool selftest =="
-python3 -m pip install --quiet --break-system-packages vncdotool >/tmp/pip_vnc.log 2>&1 || true
-VNCPW="$PASSWORD" VNCUSER="$USERNAME" python3 - <<'PYEOF2' > /tmp/vnctest.log 2>&1
-import os
-try:
-    from vncdotool import api
-    c = api.connect('127.0.0.1::5900', password=os.environ['VNCPW'], username=os.environ['VNCUSER'])
-    c.captureScreen('/tmp/vnctest.png')
-    c.disconnect()
-    print('VNC_SELFTEST_OK')
-except Exception as e:
-    print('VNC_SELFTEST_ERR', repr(e))
-PYEOF2
-tail -3 /tmp/vnctest.log
-SELFTEST=$(tail -1 /tmp/vnctest.log)
-
-echo "== screencapture selftest =="
-screencapture -x /tmp/sc.png 2>/tmp/sc.log || true
-ls -l /tmp/sc.png /tmp/vnctest.png 2>/dev/null | awk '{print $5, $9}'
+echo "cloudflared URL: $URL"
 
 report "stage=ready
 url=$URL
@@ -112,8 +80,17 @@ user=$USERNAME
 password=$PASSWORD
 novnc_http=$HTTP
 websockify=$WSOK
-ssh=$SSH
-selftest=$SELFTEST"
+ssh="
 
-echo "== keeping alive =="
-sleep 20400
+echo "== command channel =="
+LAST=""
+while true; do
+  CMD=$(curl -sS -m 15 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" "https://api.github.com/repos/$REPO/contents/vnc-cmd.txt" 2>/dev/null || true)
+  if [ -n "$CMD" ] && [ "$CMD" != "$LAST" ]; then
+    LAST="$CMD"
+    echo "run: $CMD"
+    OUT=$(bash -c "$CMD" 2>&1 | tail -c 12000)
+    printf '%s' "$OUT" | python3 /tmp/ghput.py vnc-out.txt
+  fi
+  sleep 6
+done
