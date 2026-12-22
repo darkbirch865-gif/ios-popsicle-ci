@@ -1,4 +1,5 @@
-osascript -e 'tell application "System Events" to tell process "Music" to click menu item "Sign In…" of menu 1 of menu bar item "Account" of menu bar 1' 2>&1 | head -2
-sleep 3
+/tmp/ui click 1100 285
+sleep 1
+/tmp/ui type "darkbirch865@gmail.com"
+sleep 1
 screencapture -x /tmp/sc.png; sips -s format jpeg -Z 1400 /tmp/sc.png --out /tmp/sc.jpg >/dev/null 2>&1; python3 /tmp/ghputb.py /tmp/sc.jpg shot.jpg
-osascript -e 'tell application "System Events" to tell process "Music" to get name of every window' 2>&1 | head -2
