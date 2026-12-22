@@ -1,0 +1,25 @@
+2026-12-22 05:37:05.857 Df akd[518:1498d] [com.apple.authkit:signpost] BEGIN [114]: FetchURLBag  enableTelemetry=YES
+2026-12-22 05:37:05.857 Df akd[518:1498d] [com.apple.authkit:core] Invoking clearance for bag request <private>
+2026-12-22 05:37:05.857 Df akd[518:1498d] [com.apple.authkit:signpost] END [114] 0.000032s:FetchURLBag
+2026-12-22 05:37:05.860 A  akd[518:1498d] (CoreFollowUp) followup/reading-pending-items
+2026-12-22 05:37:05.860 Df akd[518:1498d] [com.apple.followup:core] pendingFollowUpItems: Asking daemon server for pending items with identifier: com.apple.authkit
+2026-12-22 05:37:05.863 Df akd[518:1498d] [com.apple.followup:core] pendingFollowUpItems: Fetched pending follow up items: (
+), error: (null)
+2026-12-22 05:37:05.863 Df akd[518:1498d] [com.apple.authkit:core] No altDSID, DSID or username passed on context, unable to find account
+2026-12-22 05:37:05.863 Df akd[518:1498d] [com.apple.authkit:core] No altDSID, DSID or username passed on context, unable to find account
+2026-12-22 05:37:05.863 Df akd[518:1498d] [com.apple.authkit:core] Could not find an existing AuthKit account, so we can't attach account specific headers: Error Domain=AKAuthenticationError Code=-7044
+2026-12-22 05:37:05.863 E  akd[518:1498d] [com.apple.authkit:core] Could not find heartbeat token for account (null)
+2026-12-22 05:37:05.863 E  akd[518:1498d] [com.apple.authkit:core] Failed to sign the request with error: Error Domain=AKAuthenticationError Code=-7042
+2026-12-22 05:37:05.863 E  akd[518:1498d] [com.apple.authkit:core] <private>: Failed to build URL request using provider (<private>) with error (Error Domain=AKAuthenticationError Code=-7042)
+2026-12-22 05:37:05.863 Df akd[518:1498d] [com.apple.authkit:core] <private>: Handling dispatching response ((null)) for executed request (<private>)
+2026-12-22 05:37:05.864 E  akd[518:1498d] [com.apple.authkit:siwa] Request for appleIDAuthorizeHTMLResponseURL failed. Error: Error Domain=AKAuthenticationError Code=-7042
+2026-12-22 05:37:06.035 Df akd[518:1591c] [com.apple.authkit:siwa] Daemon service initialized with client: <private>
+2026-12-22 05:37:06.035 Df akd[518:1591c] [com.apple.xpc:connection] [0x90e567980] activating connection: mach=false listener=false peer=true name=com.apple.ak.authorizationservices.xpc.peer[35051].0x90e567980
+2026-12-22 05:37:06.036 A  akd[518:1591c] (Accounts) accounts/accounts-with-type-with-options-sync
+2026-12-22 05:37:06.036 E  akd[518:1591c] [com.apple.authkit:siwa] Cannot fetch primary bundleID for nil primary account
+2026-12-22 05:37:06.036 Df akd[518:1498d] [com.apple.xpc:connection] [0x90e567980] invalidated because the client process (pid 35051) either cancelled the connection or exited
+2026-12-22 05:37:06.038 Df akd[518:1498d] [com.apple.authkit:siwa] Daemon is fetching apple owned domain
+2026-12-22 05:37:06.038 Df akd[518:1498d] [com.apple.authkit:siwa] Daemon is returning apple owned domain
+2026-12-22 05:37:06.047 Df akd[518:1498d] [com.apple.xpc:connection] [0x90e564f00] invalidated because the client process (pid 35051) either cancelled the connection or exited
+2026-12-22 05:37:22.010 Df akd[518:1498d] [com.apple.xpc:connection] [0x90e5675c0] invalidated because the client process (pid 35051) either cancelled the connection or exited
+2026-12-22 05:40:12.578 Df akd[518:1498d] [com.apple.xpc:connection] [0x90e511b00] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
