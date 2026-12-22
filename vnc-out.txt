@@ -1,14 +1,4 @@
-== tcc rel ==
-kTCCServiceAccessibility|/bin/bash|2
-kTCCServiceAccessibility|/opt/hca/hosted-compute-agent|2
-kTCCServiceAccessibility|/opt/hca/start_hca.sh|2
-kTCCServiceAccessibility|/usr/bin/osascript|2
-kTCCServiceAccessibility|/usr/libexec/sshd-keygen-wrapper|2
-kTCCServiceAccessibility|/usr/local/opt/runner/provisioner/provisioner|2
-kTCCServiceAccessibility|/usr/local/opt/runner/runprovisioner.sh|2
-kTCCServiceAccessibility|com.apple.Terminal|2
-kTCCServiceAccessibility|com.apple.dt.Xcode-Helper|2
-kTCCServiceAppleEvents|/usr/bin/osascript|2
-kTCCServiceAppleEvents|/usr/bin/osascript|2
-== add rows ==
-done
+739, 726, 69, 18
+static text Not Now of UI element 2 of sheet 1 of window Music of application process Music
+1
+split group, close button, zoom button, minimize button, sheet
