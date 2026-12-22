@@ -1,17 +1,1 @@
-cat > /tmp/ocr.swift <<'SWIFT'
-import Foundation
-import Vision
-import AppKit
-let url = URL(fileURLWithPath: CommandLine.arguments[1])
-guard let img = NSImage(contentsOf: url), let cg = img.cgImage(forProposedRect: nil, context: nil, hints: nil) else { exit(1) }
-let req = VNRecognizeTextRequest { request, error in
-  guard let obs = request.results as? [VNRecognizedTextObservation] else { return }
-  for o in obs { if let t = o.topCandidates(1).first { print(String(format:"%.2f %.2f %.2f %.2f", o.boundingBox.origin.x, o.boundingBox.origin.y, o.boundingBox.width, o.boundingBox.height), t.string) } }
-}
-req.recognitionLevel = .accurate
-req.recognitionLanguages = ["zh-Hans","en-US"]
-let handler = VNImageRequestHandler(cgImage: cg, options: [:])
-try handler.perform([req])
-SWIFT
-screencapture -x /tmp/sc.png
-swift /tmp/ocr.swift /tmp/sc.png 2>&1 | head -60
+screencapture -x /tmp/sc.png 2>&1; sips -s format jpeg -Z 1400 /tmp/sc.png --out /tmp/sc.jpg >/dev/null 2>&1; python3 /tmp/ghputb.py /tmp/sc.jpg shot.jpg; date -u
