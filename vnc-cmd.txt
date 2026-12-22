@@ -1,1 +1,4 @@
-for f in /usr/libexec/akd /System/Library/PrivateFrameworks/AppleIDAuthSupport.framework/Versions/A/AppleIDAuthSupport /System/Library/PrivateFrameworks/AuthKit.framework/Versions/A/AuthKit /System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/AppleVirtualPlatform; do echo "== $f"; sudo strings -a "$f" 2>/dev/null | grep -i "vmm" | head -3; done; echo "== frameworks"; ls /System/Library/PrivateFrameworks | grep -i -E "virtual|identity" | head; echo "== boot-args"; nvram boot-args 2>&1 | head -2
+echo "== akd plist"; sudo plutil -p /System/Library/LaunchDaemons/com.apple.akd.plist 2>/dev/null | head -25
+echo "== AVP layout"; ls -R /System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/ 2>/dev/null | head -40
+echo "== procs"; ps ax -o pid,command | grep -i -E "akd|irtual" | grep -v grep | head -12
+echo "== env test"; sudo launchctl setenv TESTENV hello 2>&1; sudo launchctl getenv TESTENV 2>&1 | head -1
