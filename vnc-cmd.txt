@@ -1,3 +1,5 @@
-osascript -e 'tell application "Safari" to activate' 2>&1
-sleep 2
+/tmp/ui type "121173"
+sleep 1
+/tmp/ui key 36
+sleep 4
 screencapture -x /tmp/sc.png; sips -s format jpeg -Z 1400 /tmp/sc.png --out /tmp/sc.jpg >/dev/null 2>&1; python3 /tmp/ghputb.py /tmp/sc.jpg shot.jpg
