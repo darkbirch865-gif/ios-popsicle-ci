@@ -1,0 +1,14 @@
+name: vnc-login-arm
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  vnc:
+    runs-on: macos-15
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup VNC + noVNC + tunnel
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .github/scripts/vnc_setup.sh
