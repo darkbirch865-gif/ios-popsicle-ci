@@ -1,5 +1,5 @@
-739, 726, 69, 18
-missing value
+static text Not Now of UI element 2 of sheet 1 of window Music of application process Music
 == sheets ==
 1
 AXSplitGroup, AXButton, AXButton, AXButton, AXSheet, split group, close button, zoom button, minimize button, sheet
+== texts ==
