@@ -1,9 +1,1 @@
-stage=ready
-url=https://only-cams-career-rocky.trycloudflare.com
-novnc=https://only-cams-career-rocky.trycloudflare.com/vnc.html
-user=runner
-password=pZ^3gR2skZ2D$J%DAw3Gma8z5@EMEGum
-novnc_http=200
-websockify=yes
-ssh=
-selftest=
+stage=v3_start 04:34:02
