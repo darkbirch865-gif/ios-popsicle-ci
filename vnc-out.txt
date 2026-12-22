@@ -1,3 +1,34 @@
-channel-ready
-15.8.3
-runner
+== procs ==
+ 1915 /System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/ScreenSharingSubscriber.xpc/Contents/MacOS/ScreenSharingSubscriber
+ 4878 /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/MacOS/ARDAgent
+14574 cloudflared
+== ws ==
+WebSocket server settings:
+  - Listen on :6080
+  - Web server. Web root: /tmp/noVNC
+  - No SSL/TLS support (no cert file)
+  - proxying from :6080 to 127.0.0.1:5900
+== handshake ==
+b'RFB 003.889\n'
+b'041e212423'
+== log ==
+2026-12-22 04:41:11.542 Df screensharingd[15172:db4e] supports kerberos
+2026-12-22 04:41:11.542 Df screensharingd[15172:db4e] go into read call
+2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] reached eof
+2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] errno 60 Operation timed out
+2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] read error 60 Operation timed out
+2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] close the connection from viewer authentication thread
+2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] closing index 0
+2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] closing index 0 ptr 0x7f8950009400  fd 7
+2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] going to close 7
+2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] going to log acceleration flag 1
+2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] viewer->fileCopyInfo 0x0
+2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] viewer->mode 0
+2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] set gViewerConnections index 0 to -1
+2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] gViewerConnections[ descriptorIndex ] -1 address 0x1056b87b0 descriptorIndex = 0
+2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] MVS_FreeInfo
+2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] reset gMaxViewerConnection to -1
+2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] unlocked mutexes
+2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] remove timer
+2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] inval  gExitTimerRef 0x7f894e90cbc0
+2026-12-22 04:41:11.544 Df screensharingd[15172:db4e] create gExitTimerRef 0x7f894e90cbc0
