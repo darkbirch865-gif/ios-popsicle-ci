@@ -1,0 +1,21 @@
+name: probe-corefp
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: macos-15-intel
+    steps:
+      - name: info
+        run: |
+          set -x
+          csrutil status; csrutil authenticated-root status || true
+          ls /System/Library/PrivateFrameworks/CoreFP.framework/Versions/A/ | head -20 || true
+          lipo -archs /System/Library/PrivateFrameworks/CoreFP.framework/Versions/A/CoreFP || true
+          lipo -archs /System/Library/PrivateFrameworks/CoreFP.framework/Versions/A/fairplayd || true
+          lipo -archs /System/Applications/Music.app/Contents/MacOS/Music || true
+          lipo -archs /System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/CommerceKit || true
+          ls /System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/Resources/ | head || true
+          open -a Music; sleep 4
+          PID=$(pgrep -x Music | head -1); echo PID=$PID
+          DevToolsSecurity -status || true
+          sudo lldb -b -p $PID -o "image list -o -f" -o detach -o quit 2>&1 | tail -8 || true
+          echo done
