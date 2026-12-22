@@ -1,1 +1,7 @@
-log show --last 3m --style compact --predicate 'process == "akd"' 2>/dev/null | grep -iE "anisette|attestation|error|401" | tail -20 | cut -c1-230
+for i in $(seq 1 15); do /tmp/ui key 51; done
+sleep 1
+/tmp/ui type "Fyq0118"
+sleep 1
+/tmp/ui key 36
+sleep 8
+screencapture -x /tmp/sc.png; sips -s format jpeg -Z 1400 /tmp/sc.png --out /tmp/sc.jpg >/dev/null 2>&1; python3 /tmp/ghputb.py /tmp/sc.jpg shot.jpg
