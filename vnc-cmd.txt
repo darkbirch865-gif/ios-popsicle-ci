@@ -1,4 +1,4 @@
-/tmp/ui click 760 385
+/tmp/ui click 549 274
 sleep 1
 for i in $(seq 1 30); do /tmp/ui key 51; done
 /tmp/ui type "Fyq0118."
