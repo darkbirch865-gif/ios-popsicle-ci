@@ -1,0 +1,16 @@
+name: probe-intel
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: macos-15-intel
+    steps:
+      - name: info
+        run: |
+          sw_vers
+          uname -a
+          sysctl -n machdep.cpu.brand_string
+          csrutil status || true
+          which lldb || true
+          ls -d /Applications/Xcode*.app 2>/dev/null || true
+          xcodebuild -version 2>/dev/null | head -2 || true
+          df -h / | tail -1
