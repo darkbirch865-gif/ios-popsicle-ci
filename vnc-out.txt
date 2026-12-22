@@ -1,6 +1,14 @@
-== sheets after esc ==
-1
-== try click Continue ==
-93:116: execution error: System Events got an error: Can’t get button "Continue" of sheet 1 of window 1 of process "Music". (-1728)
-1
-split group, close button, zoom button, minimize button, sheet
+== tcc rel ==
+kTCCServiceAccessibility|/bin/bash|2
+kTCCServiceAccessibility|/opt/hca/hosted-compute-agent|2
+kTCCServiceAccessibility|/opt/hca/start_hca.sh|2
+kTCCServiceAccessibility|/usr/bin/osascript|2
+kTCCServiceAccessibility|/usr/libexec/sshd-keygen-wrapper|2
+kTCCServiceAccessibility|/usr/local/opt/runner/provisioner/provisioner|2
+kTCCServiceAccessibility|/usr/local/opt/runner/runprovisioner.sh|2
+kTCCServiceAccessibility|com.apple.Terminal|2
+kTCCServiceAccessibility|com.apple.dt.Xcode-Helper|2
+kTCCServiceAppleEvents|/usr/bin/osascript|2
+kTCCServiceAppleEvents|/usr/bin/osascript|2
+== add rows ==
+done
