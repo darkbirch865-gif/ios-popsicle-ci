@@ -1,1 +1,3 @@
-osascript -e 'tell application "Finder" to get bounds of window of desktop' 2>&1 | head -2; sips -g pixelWidth -g pixelHeight /tmp/sc.png 2>/dev/null | tail -2
+/tmp/ui click 512 545
+sleep 2
+screencapture -x /tmp/sc.png; sips -s format jpeg -Z 1400 /tmp/sc.png --out /tmp/sc.jpg >/dev/null 2>&1; python3 /tmp/ghputb.py /tmp/sc.jpg shot.jpg
