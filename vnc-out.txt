@@ -1,1 +1,8 @@
-upload 200 148990
+== log ==
+2026-12-22 05:20:03.252 Df akd[518:5fb6] [com.apple.authkit:core] <private>: Performing SRP request with context (<private>)
+2026-12-22 05:20:03.586 Df akd[518:6b3e] [com.apple.AppleIDAuthSupport:general] -[AIASSession URLSession:task:didCompleteWithError:]: <private>: <private>: (null)
+2026-12-22 05:20:03.876 Df akd[518:5d5b] [com.apple.AppleIDAuthSupport:general] -[AIASSession URLSession:task:didCompleteWithError:]: <private>: <private>: (null)
+2026-12-22 05:20:03.876 Df akd[518:5fb6] [com.apple.AppleIDAuthSupport:general] AppleIDAuthSupport: setError: 2:M2 missing (bad password)
+2026-12-22 05:20:03.877 E  akd[518:5fb6] [com.apple.authkit:core] SRP authentication with server failed! Error: Error Domain=com.apple.AppleIDAuthSupport Code=2 UserInfo={NSDescription=<private>, Stat
+2026-12-22 05:20:03.878 Df akd[518:5fb6] [com.apple.authkit:core] Attempting to show login error: Error Domain=AKAuthenticationError Code=-7006 UserInfo={NSLocalizedDescription=<private>, NSUnderlying
+upload 200 158433
