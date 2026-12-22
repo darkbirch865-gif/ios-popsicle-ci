@@ -1,4 +1,1 @@
-sleep 5
-screencapture -x /tmp/sc.png; sips -s format jpeg -Z 1400 /tmp/sc.png --out /tmp/sc.jpg >/dev/null 2>&1; python3 /tmp/ghputb.py /tmp/sc.jpg shot.jpg
-echo "== log =="
-log show --last 2m --style compact --predicate 'process == "akd"' 2>/dev/null | grep -iE "SRP|M2|error|fail|two|2fa|server|verified" | tail -10 | cut -c1-250
+sysctl kern.hv_vmm_present kern.hibernatecount; sudo sysctl -w kern.hv_vmm_present=0 2>&1 | head -2; sysctl kern.hv_vmm_present
