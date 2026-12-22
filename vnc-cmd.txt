@@ -1,7 +1,5 @@
-sudo killall akd; echo "killall rc=$?"
-sudo launchctl kickstart -k system/com.apple.akd 2>&1 | head -2
-sudo killall -9 com.apple.Virtualization.AppleVirtualPlatformIdentity 2>&1 | head -2
-sleep 2
-ps ax -o pid,command | grep -E "akd|AppleVirtualPlatformIdentity" | grep -v grep | head -5
-echo "marker:"; cat /tmp/fakevmm_loaded.log 2>/dev/null | tail -5
-echo "env:"; sudo launchctl getenv DYLD_INSERT_LIBRARIES
+date; ps -p 518 -o pid,lstart,etime,command 2>&1 | head -3
+sudo kill -9 518 2>&1; echo "kill9 rc=$?"
+sleep 3
+ps ax -o pid,lstart,command | grep -E "akd|AppleVirtualPlatformIdentity" | grep -v grep | head -6
+echo marker:; cat /tmp/fakevmm_loaded.log 2>/dev/null | tail -5
